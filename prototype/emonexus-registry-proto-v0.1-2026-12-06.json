@@ -1,0 +1,31 @@
+{
+  "entries": [
+    {
+      "address": "U+E001",
+      "artwork_of_record_sha256": "a40b73de4d504193a11dcfa1688d09282edf93f3889b266ba2e95f0dbf0b248a",
+      "font_file": "emonexus-house-font-proto-v0.1-2026-12-06.ttf",
+      "font_sha256": "b21319d5ae4e7acf6b0bf2d6a3e27c43f11f116ba6b88264fd8ea789380027bd",
+      "glyph_name": "emoglyph0001",
+      "meaning": "the house configuration mark — gear and screwdriver, fused",
+      "name": "Settings Mark",
+      "recipe": [
+        {
+          "char": "⚙",
+          "code_point": "U+2699",
+          "unicode_name": "GEAR"
+        },
+        {
+          "char": "🪛",
+          "code_point": "U+1FA9B",
+          "unicode_name": "SCREWDRIVER"
+        }
+      ],
+      "rung": 3,
+      "rung_note": "rung 3 at issue: read, diffed, triple-checked in the sandbox build; rungs 7/9 await the real-surface run on AVS's word",
+      "status": "prototype — sandbox-proven, not yet landed on a house surface"
+    }
+  ],
+  "license": "MIT",
+  "registry": "EmoNexus Registry — prototype (this download's own)",
+  "version": "0.1-prototype"
+}
