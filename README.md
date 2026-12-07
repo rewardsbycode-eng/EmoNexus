@@ -60,5 +60,9 @@ work, as is the Engine — the proof-carrying translation half of the design.
 
 ## License
 
-MIT — see `LICENSE`. The license was chosen because EmoNexus is an add-on:
-the MIT road is the one that lets it travel into any project.
+Apache 2.0 — see `LICENSE`. EmoNexus is an add-on, and Apache's road lets
+it travel into any project — while its patent grant keeps the fusion
+mechanism free for everyone who builds on it, and its trademark clause
+keeps the EmoNexus name meaning genuine. (The founding commit of
+2026-12-06 carried MIT; the license was switched to Apache 2.0 by the
+owner's ruling the same night, before any outside copy existed.)
