@@ -3,8 +3,11 @@
 **EmoNexus — the fusion point.** A multi-language, Unicode-inspired code-fusion
 system: it takes existing symbols and emoji as code, fuses them at a single code
 point inside the house's own software, and renders the result as one character —
-a symbol that reads the same in every language, because it is built from
-pictures, not words.
+a symbol built from pictures, not words. The picture is the same everywhere;
+the label beside it carries the meaning in each reader's language. One
+condition, stated plainly: a fused glyph shows only where the house font is
+loaded — a surface without the font shows a missing-glyph box, and there the
+label is what travels.
 
 Short form: **EmoNexus — where symbols fuse into one.**
 
@@ -22,6 +25,15 @@ Its hallmark use: fused glyphs (**emoglyphs**) serve as unique identifying
 stamps — a maker's-mark system whose stamps are unique because they are
 verifiable, link by link: ingredients → recipe → hash → rung.
 
+## Where it lives
+
+EmoNexus's first home is the tool chest of **EstoIgnisForge**, the house's
+creation studio, where it serves as an add-on on the creation side. The two
+are separate projects under separate terms: EmoNexus is Apache 2.0 (see
+License, below); EstoIgnisForge is private while in development, its
+licensing ruled at opening by its owner. EmoNexus also travels on its own
+road — into any project that takes it, as its add-on design intends.
+
 ## The principles
 
 1. **Deterministic only** — no AI inside the mechanism.
@@ -32,8 +44,13 @@ verifiable, link by link: ingredients → recipe → hash → rung.
    things, living with the project itself.
 5. **The swirl law** — a fused character's visual nature is swirls: two streams
    swirling into one.
-6. **Rungs are the standing language** — work is graded on the nine-rung scale
-   (1 read · 3 triple check · 7 pass · 9 task complete · 8 fail, with reason).
+6. **Rungs are the standing language** — work is graded on the nine-rung
+   scale of the **3.6.9 Task Ladder** (the Novenioux Scale): 1 read one file ·
+   2 diff the two files · 3 triple check the work at hand · 4 ask a model for
+   help with 1–3 · 5 retry · 6 redo steps 1–4 · 7 pass · 8 fail, due to error
+   or syntax · 9 task complete. The rungs are verdicts, not a sequence: a
+   passed check stands at 7, a failed one at 8, a completed task at 9 — which
+   is why 8 is named among the verdicts at the top.
 7. **Pictures travel, labels translate** — a fused glyph is one fixed picture;
    translation lives in the label beside it.
 8. **Assistance advises; determinism decides** — where the hosting house has
