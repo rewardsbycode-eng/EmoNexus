@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>ascender</key>
+    <integer>880</integer>
+    <key>copyright</key>
+    <string>A product of MathSphere Nexus</string>
+    <key>descender</key>
+    <integer>-120</integer>
+    <key>familyName</key>
+    <string>EmoNexus House Font</string>
+    <key>note</key>
+    <string>Home registry: Demo House (aea78fc5ea04f4a826992beaff657f1ad99a550c0e67fddfc1b0789c969be9da). A product of MathSphere Nexus.</string>
+    <key>openTypeNameLicense</key>
+    <string>Apache-2.0</string>
+    <key>styleName</key>
+    <string>Regular</string>
+    <key>unitsPerEm</key>
+    <integer>1000</integer>
+    <key>versionMajor</key>
+    <integer>0</integer>
+    <key>versionMinor</key>
+    <integer>2</integer>
+  </dict>
+</plist>

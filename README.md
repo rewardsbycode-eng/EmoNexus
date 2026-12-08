@@ -83,7 +83,8 @@ emonexus phrase translate "Open settings" --from en --to es
 `examples/demo-export/`. It needs `CONFIRMED_BY` set, because the demo's
 names ("Demo House", "Settings Mark", "Ember Heart", and the Spanish labels)
 must be confirmed by the owner before they are recorded or shipped (House
-Naming Law, section 3); the built demo is not committed until they are.
+Naming Law, section 3). Alexander Sanchez confirmed them as spelled on
+2026-12-08, and the built demo is committed with that confirmation recorded.
 `python -m pytest tests` runs 88 tests, including the browser surface check,
 the Engine's behaviour proofs under Node, the VS Code extension's logic, and a
 check that `build_emonexus.py` still reproduces the v0.1 prototype byte for
@@ -144,7 +145,6 @@ note) · 9 on `publish`, which needs rung 7 and a person's name.
 ### Open items — stated plainly
 
 - **Emblem files** are not in the repo (see above).
-- **Demo names need your confirmation** (see `examples/make_demo.sh`).
 - **Engine:** Rust as a program target and the reverse program directions
   are not built; the program road covers a stated Python subset only.
 - **Editor plugins are tested by logic, not inside the editors:** the VS

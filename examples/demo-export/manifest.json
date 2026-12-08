@@ -1,0 +1,117 @@
+{
+  "credits": {
+    "claim_scope": "\"A product of MathSphere Nexus\" claims the product: the house engineered it, created it, and stands behind it. It does not claim authorship of the open-source parts inside it, which keep their own authorship.",
+    "ingredient_outline_fonts": [
+      {
+        "file": "DejaVuSans.ttf",
+        "font": "DejaVu Sans",
+        "note": "outline shapes keep their font's own authorship and license",
+        "sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+        "used_for": [
+          "U+2699 in U+E001",
+          "U+2764 in U+E002"
+        ]
+      },
+      {
+        "file": "FreeSerif.ttf",
+        "font": "FreeSerif",
+        "note": "outline shapes keep their font's own authorship and license",
+        "sha256": "c57bf5de095af4e070c2acb5bce634316409ed4203b5098f4fdadb691dc7b3d2",
+        "used_for": [
+          "U+1F525 in U+E002"
+        ]
+      },
+      {
+        "file": "unifont_upper.otf",
+        "font": "Unifont Upper",
+        "note": "outline shapes keep their font's own authorship and license",
+        "sha256": "f9a49517cb5a06e02692b403bc21f96ea767128db52f089d31261a8968d3ace8",
+        "used_for": [
+          "U+1FA9B in U+E001"
+        ]
+      }
+    ],
+    "open_source_parts": [
+      {
+        "authors": "the fontTools authors",
+        "license": "MIT",
+        "name": "fontTools"
+      },
+      {
+        "authors": "the skia-pathops authors and Google (Skia)",
+        "license": "BSD-3-Clause",
+        "name": "skia-pathops"
+      },
+      {
+        "authors": "Jeffrey A. Clark and contributors",
+        "license": "MIT-CMU",
+        "name": "Pillow"
+      },
+      {
+        "authors": "Microsoft",
+        "license": "Apache-2.0",
+        "name": "Playwright (optional, surface check)"
+      },
+      {
+        "authors": "Google",
+        "license": "MIT",
+        "name": "Brotli (optional, WOFF2)"
+      }
+    ]
+  },
+  "emblem": "not supplied (the emblem image files are not in this registry's .emonexus/emblem/)",
+  "emoglyphs": [
+    {
+      "address": "U+E001",
+      "name": "Settings Mark",
+      "rung": 7,
+      "status": "verified"
+    },
+    {
+      "address": "U+E002",
+      "name": "Ember Heart",
+      "rung": 7,
+      "status": "verified"
+    }
+  ],
+  "emonexus_export": 1,
+  "files": {
+    "NOTICE.txt": "de8dcd1265c854fe0193c122c1a564512d8a69d88b8e2cd9dc9c47daa5b9ea4a",
+    "design-tools/emoglyphs.json": "40040f93fb34be03ff2f3e8efb5f083a50849d6485d6400654461210cf6f2d23",
+    "emoglyph.js": "6d5c146506968cb01f7b6be85a4cef2d57a0fa14efe917c98d9ddf1b4b1fd5ad",
+    "emonexus.css": "b96eca9ea17c5f77d61bc73a3690a032815f59b29624070da01080b8c54cd5b4",
+    "font-editors/EmoNexusHouseFont.ufo/fontinfo.plist": "0a234f73dba5367999d22af158e3744b30c07581e36f1fcac9e4e455086fd0b4",
+    "font-editors/EmoNexusHouseFont.ufo/glyphs/contents.plist": "069d1c9da790eec46372ef18a2c23d3416a5a01d22501168fd5f29f050ba9a9f",
+    "font-editors/EmoNexusHouseFont.ufo/glyphs/emoglyph0001.glif": "f9ac4af001e46fbc6873745e979e02464acc3fc1b8b04878171e590f6a367615",
+    "font-editors/EmoNexusHouseFont.ufo/glyphs/emoglyph0002.glif": "1b7c9057078ff601321df16e73a63a881eae155e1154d502edcda1b6808c4a4c",
+    "font-editors/EmoNexusHouseFont.ufo/layercontents.plist": "a13ddf884de30309bc36869760d222267e2adbc05f5e04e482c013b1ff5ece86",
+    "font-editors/EmoNexusHouseFont.ufo/lib.plist": "14ecddbece00352a3306ebc0aa0c5a1636e5736361cfe568974f782d0db88b48",
+    "font-editors/EmoNexusHouseFont.ufo/metainfo.plist": "b6aa7bbbf391fb84be27fb95ce735b293b9738b0213c6bcc634edde9490b979b",
+    "fonts/emonexus-house-font.ttf": "c19e10ca28cce573ce43891dbf3e152a8cf2846d80a617a102bfa9645231315c",
+    "fonts/emonexus-house-font.woff2": "79e7301752005a00d2ad6a08cf7fc816f35b03a982f5addd7f9ddc8b954c04d4",
+    "images/emoglyph0001/emoglyph0001-128.png": "afc705206a4ea713396edfff339a9ad1361c497aa1603949ed0bbe450008dc3e",
+    "images/emoglyph0001/emoglyph0001-16.png": "82aacc5d9e962324dacb0025848bd4112f08b5434ea8cd08c6806f154a1c8597",
+    "images/emoglyph0001/emoglyph0001-256.png": "6527c4e4af910ad374b6f9cb18450eed767a74125ad0b6253b98bf276b539fd4",
+    "images/emoglyph0001/emoglyph0001-32.png": "b1a44fcca427910bed6b28819847f26dc226fa1e115e9771fc60f439db5b5b6f",
+    "images/emoglyph0001/emoglyph0001-512.png": "419a5a5e79017acd325146a6f0b1b9b7db6d27321bd4052cdbcf25b565d3e305",
+    "images/emoglyph0001/emoglyph0001-64.png": "f0314cdd42756f36198cddbff8280bb84ddb776d12e9670f59c93d110b9abf83",
+    "images/emoglyph0001/emoglyph0001.svg": "0ff5f4f2cdd45e7bc9afe6d848a5edb84b735dfff54de954de40872809ce5ec4",
+    "images/emoglyph0002/emoglyph0002-128.png": "086f710256549773bd42edf55a4cb8792e7f030b0d58a7d1c8d4ed9c7c40aefb",
+    "images/emoglyph0002/emoglyph0002-16.png": "c5aef3890ec35bdd1b4ef32ba2f69c7e46ad74a1e500dba3b126673766751d8f",
+    "images/emoglyph0002/emoglyph0002-256.png": "ae3cb801d1c5515bd7ee2dbd35db54e8973d79475cf9a924e7f47bb97e28f839",
+    "images/emoglyph0002/emoglyph0002-32.png": "2b53384f725b3e066497d9016653c8c01fab0da61c41f42d5f52916755ab9a39",
+    "images/emoglyph0002/emoglyph0002-512.png": "2c97b952375ba061efeda798e3c981a64eae6adfe1d662fcd706a29debb29648",
+    "images/emoglyph0002/emoglyph0002-64.png": "61b11974f47c0ee8b63ee1c6b1e52af790945c6fde5680f883d9daa7f0676a12",
+    "images/emoglyph0002/emoglyph0002.svg": "fe69e7521bfee45cf8fc6485c78dfb51bf1b60ca84bcc9001317efb8a32cb562",
+    "index.html": "0ddf3d30cc3a0ce944cfad79be4e5eefdef88cc29f50e887c1938e8961946b1b",
+    "receipts.jsonl": "dcbda7fad6c70cb0714c6b7e965cce7c3a3813e201f987b8a7779e0a9333eb59",
+    "registry.json": "d6bb3683d4b17a2d782b2bdaa31e7300655a158cd4ee6008642234b62ab3d195"
+  },
+  "home_registry": {
+    "identity": "aea78fc5ea04f4a826992beaff657f1ad99a550c0e67fddfc1b0789c969be9da",
+    "name": "Demo House"
+  },
+  "license": "Apache-2.0",
+  "made_with": "EmoNexus 0.2.0",
+  "mark": "A product of MathSphere Nexus"
+}
