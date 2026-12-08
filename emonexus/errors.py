@@ -27,6 +27,7 @@ class Refusal(Exception):
         "CHAIN_BROKEN": "the receipt book's hash chain is broken",
         "FONT_MISMATCH": "the house font does not carry the glyph the registry says",
         "NOT_VERIFIED": "the emoglyph has not passed verification (rung 7)",
+        "ALREADY_PUBLISHED": "a published emoglyph is a stamp of record; its artwork cannot change",
         "NOT_EXPORTED": "the image set has not been exported",
         "SURFACE_UNAVAILABLE": "no browser surface is available to run the real entry-point check",
         "SURFACE_RENDER_FAILED": "the character did not render from the house font on the surface",

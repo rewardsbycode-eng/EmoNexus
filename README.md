@@ -78,7 +78,7 @@ emonexus translate "$(printf '\uE001')" --to label:es   # the Engine's label roa
 
 A built demo is in `examples/demo-export/` (open `index.html`);
 `examples/make_demo.sh` rebuilds it with the commands above.
-`python -m pytest tests` runs 57 tests, including the browser surface check
+`python -m pytest tests` runs 58 tests, including the browser surface check
 and a check that `build_emonexus.py` still reproduces the v0.1 prototype
 byte for byte.
 

@@ -158,3 +158,23 @@ def test_surface_check_fails_on_a_wrong_reference(built):
     res = verify.verify_surface(built, "U+E001")
     assert "SURFACE_RENDER_FAILED" in res["U+E001"]["refused"]
     assert built.get("U+E001")["rung"] == 8
+
+
+@surface
+def test_redraw_resets_checks_and_published_is_locked(built, tmp_path):
+    verify.verify_local(built)
+    verify.verify_surface(built)
+    assert built.get("U+E001")["rung"] == 7
+    fusion.draw(built, "U+E001")            # redraw before publishing: checks start over
+    e = built.get("U+E001")
+    assert e["rung"] == 1 and "surface_check" not in e and "images" not in e
+    with pytest.raises(Refusal) as r:
+        fusion.publish(built, "U+E001", "Someone")
+    assert r.value.code == "NOT_VERIFIED"
+    fusion.build(built)
+    fusion.export_images(built, "U+E001")
+    verify.verify_surface(built)
+    fusion.publish(built, "U+E001", "Someone")
+    with pytest.raises(Refusal) as r:
+        fusion.draw(built, "U+E001")
+    assert r.value.code == "ALREADY_PUBLISHED"

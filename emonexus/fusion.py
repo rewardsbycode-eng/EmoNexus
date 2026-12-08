@@ -82,6 +82,8 @@ def declare(project, ingredients, name, meaning, address=None, lang="en"):
 
 def draw(project, key, source_fonts=None, artwork_file=None):
     entry = project.get(key)
+    if entry["status"] == "published":
+        raise Refusal("ALREADY_PUBLISHED", f"{entry['address']} {entry['name']!r}; fuse a new emoglyph instead")
     if artwork_file:
         master = art.read_master(artwork_file)
         how = {"method": "hand-drawn", "source_file": os.path.basename(artwork_file)}
@@ -97,6 +99,9 @@ def draw(project, key, source_fonts=None, artwork_file=None):
     entry["artwork"] = dict(how, file=os.path.relpath(path, project.dir), sha256=h)
     entry["status"] = "drawn"
     entry.pop("images", None)
+    if entry.pop("surface_check", None) is not None or entry.get("rung", 1) > 1:
+        # New artwork: earlier checks no longer speak for it.
+        set_rung(entry, 1, "artwork redrawn; every check must run again")
     project.save()
     project.receipt("artwork_drawn", address=entry["address"], artwork_sha256=h, method=how["method"])
     return entry
