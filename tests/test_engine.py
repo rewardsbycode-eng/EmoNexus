@@ -3,6 +3,8 @@ import pytest
 from emonexus import engine, fusion
 from emonexus.errors import Refusal
 
+from .conftest import declare, set_label
+
 SAMPLE = 'Hi "⚙🪛"\n\\ é 🔥 \t\x01 水'
 
 
@@ -44,8 +46,8 @@ def test_unbuilt_routes_say_so():
 
 
 def test_label_road(house):
-    fusion.declare(house, ["⚙", "🪛"], "Settings Mark", "m")
-    fusion.set_label(house, "U+E001", "es", "Marca de Ajustes", "m")
+    declare(house, ["⚙", "🪛"], "Settings Mark", "m")
+    set_label(house, "U+E001", "es", "Marca de Ajustes", "m")
     out, proof = engine.translate("Open  now", "text", "label:es", project=house)
     assert out == "Open [Marca de Ajustes] now"
     back, _ = engine.translate(out, "label:es", "text", project=house)

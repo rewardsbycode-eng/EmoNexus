@@ -5,6 +5,8 @@ import zipfile
 
 import pytest
 
+from .conftest import declare, set_label
+
 from emonexus import artwork, fusion, verify
 from emonexus.canon import sha256_file
 from emonexus.errors import Refusal
@@ -87,7 +89,7 @@ def test_hand_drawn_artwork(house, tmp_path):
     master = {"format": artwork.FORMAT, "upm": 1000, "advance": 1000,
               "contours": [[[100, 0], [100, 700], [900, 700], [900, 0]]]}
     p.write_text(json.dumps(master))
-    fusion.declare(house, ["a", "b"], "Box", "a box")
+    declare(house, ["a", "b"], "Box", "a box")
     e = fusion.draw(house, "Box", artwork_file=str(p))
     assert e["artwork"]["method"] == "hand-drawn"
     bad = tmp_path / "bad.json"
@@ -148,7 +150,7 @@ def test_surface_check_passes_then_publish(built):
 @surface
 def test_surface_check_fails_on_a_wrong_reference(built):
     # Swap the reference image for a different glyph's: the render no longer matches.
-    fusion.declare(built, ["🔥", "❤"], "Ember Heart", "m")
+    declare(built, ["🔥", "❤"], "Ember Heart", "m")
     fusion.draw(built, "U+E002")
     fusion.build(built)
     fusion.export_images(built, "U+E002")

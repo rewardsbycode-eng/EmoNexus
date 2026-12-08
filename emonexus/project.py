@@ -18,6 +18,7 @@ import unicodedata
 from . import receipts
 from .canon import canonical_json, fmt_cp, parse_cp
 from .errors import Refusal
+from .house import ACTIVATION_MARK, check_confirmed_by, check_house_names
 
 DIRNAME = ".emonexus"
 FORMAT = "emonexus-registry/1"
@@ -33,7 +34,6 @@ RUNG_TEXT = {
 
 STATUSES = ["declared", "drawn", "built", "exported", "verified", "published"]
 
-_NAME_OK = re.compile(r"^[\w][\w '\-]{0,63}$")
 
 
 def find_root(start="."):
@@ -59,11 +59,12 @@ class Project:
 
     # ---- birth -------------------------------------------------------
     @classmethod
-    def init(cls, root, name, nonce=None):
+    def init(cls, root, name, confirmed_by=None, nonce=None):
         p = cls(root)
         if os.path.exists(p.registry_path):
             raise Refusal("ALREADY_A_PROJECT", p.dir)
         name = check_name(name, label="registry name")
+        confirmed_by = check_confirmed_by(confirmed_by, f"registry name {name!r}")
         os.makedirs(p.artwork_dir, exist_ok=True)
         os.makedirs(p.build_dir, exist_ok=True)
         # The one deliberate unpredictable value: a birth nonce, so that two
@@ -71,11 +72,14 @@ class Project:
         # written into the genesis receipt, so the identity can be re-checked.
         nonce = nonce or os.urandom(16).hex()
         genesis = receipts.append(p.book_path, "registry_created",
-                                  registry_name=name, format=FORMAT, nonce=nonce, license=LICENSE)
+                                  registry_name=name, name_confirmed_by=confirmed_by, format=FORMAT,
+                                  nonce=nonce, license=LICENSE, mark=ACTIVATION_MARK)
         p._reg = {
             "registry": "EmoNexus Registry (this download's own)",
             "format": FORMAT,
             "name": name,
+            "name_confirmed_by": confirmed_by,
+            "mark": ACTIVATION_MARK,
             "identity": genesis["entry_sha256"],
             "license": LICENSE,
             "entries": [],
@@ -143,6 +147,10 @@ class Project:
         return os.path.join(self.artwork_dir, entry["glyph_name"] + ".json")
 
     @property
+    def emblem_dir(self):
+        return os.path.join(self.dir, "emblem")
+
+    @property
     def font_path(self):
         return os.path.join(self.build_dir, "emonexus-house-font.ttf")
 
@@ -152,19 +160,25 @@ def glyph_name_for(cp: int) -> str:
 
 
 def check_name(name: str, label="name") -> str:
-    """The Naming Rule (as built; see README for what is still open).
+    """The Naming Rule — the House Naming Law (docs/house-naming-law-v1-2026-12-07.md)
+    plus the structural limits the tool itself needs.
 
-    NFC-normalised; 1–64 characters; letters and digits of any script,
-    spaces, hyphens and apostrophes; starts with a letter or digit; no
-    doubled or edge spaces. Uniqueness is checked by the caller, by casefold.
+    Law §3: house names only in their settled forms (HOUSE_NAME_MISSPELLED).
+    The name is kept exactly as given (NFC only); nothing is re-cased or
+    re-spaced. Structural limits: 1-64 characters, no control characters,
+    no edge or doubled spaces, no square brackets (the label road uses them).
+    Collisions are checked by the caller, by casefold (component 12).
     """
     if not isinstance(name, str):
         raise Refusal("NAME_INVALID", f"{label} must be text")
     n = unicodedata.normalize("NFC", name)
+    if not n or len(n) > 64:
+        raise Refusal("NAME_INVALID", f"{label} must be 1-64 characters")
     if n != n.strip() or "  " in n:
         raise Refusal("NAME_INVALID", f"{label} {name!r} has edge or doubled spaces")
-    if not _NAME_OK.match(n) or "_" in n:
-        raise Refusal("NAME_INVALID", f"{label} {name!r}: use 1-64 letters, digits, spaces, hyphens or apostrophes")
+    if any(unicodedata.category(c) in ("Cc", "Cf", "Zl", "Zp") for c in n) or "[" in n or "]" in n:
+        raise Refusal("NAME_INVALID", f"{label} {name!r} has a control character or a square bracket")
+    check_house_names(n, label)
     return n
 
 

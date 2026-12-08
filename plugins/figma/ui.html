@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { font: 12px/1.4 system-ui, sans-serif; margin: 12px; color: #1b1b1f; }
+  .mark { font-weight: 600; color: #5b3fd6; margin-bottom: 8px; }
+  .row { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+  .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  button.glyph { border: 1px solid #e3e3e8; border-radius: 8px; background: #fff; padding: 6px; cursor: pointer; }
+  button.glyph svg { width: 64px; height: 64px; display: block; margin: 0 auto; }
+  .muted { color: #5d5d66; }
+</style>
+<div class="mark">A product of MathSphere Nexus</div>
+<div class="row"><input type="file" id="file" accept=".json"></div>
+<div class="muted">Choose <code>design-tools/emoglyphs.json</code> from an EmoNexus export.</div>
+<div class="row">Label <select id="lang"></select> Size <input id="size" type="number" value="256" min="16" max="2048" style="width:64px"></div>
+<div id="reg" class="muted"></div>
+<div class="g" id="grid"></div>
+<p class="muted">We are not Figma. We are who we are. The house plugs into Figma because it is useful to you; nothing of theirs is claimed as ours.</p>
+<script>
+let data = null;
+const $ = (id) => document.getElementById(id);
+function label(g, l) { return (g.labels[l] || g.labels.en || { name: g.name }).name; }
+function draw() {
+  const l = $("lang").value, grid = $("grid");
+  grid.innerHTML = "";
+  for (const g of data.emoglyphs) {
+    const b = document.createElement("button");
+    b.className = "glyph";
+    b.innerHTML = g.svg + "<div>" + label(g, l).replace(/</g, "&lt;") + "</div><div class='muted'>" + g.address + "</div>";
+    b.onclick = () => parent.postMessage({ pluginMessage: {
+      type: "place", size: +$("size").value || 256, registry: data.home_registry,
+      glyph: { svg: g.svg, address: g.address, label: label(g, l), artwork_sha256: g.artwork_sha256 } } }, "*");
+    grid.appendChild(b);
+  }
+}
+$("file").onchange = async (ev) => {
+  const f = ev.target.files[0];
+  if (!f) return;
+  try {
+    data = JSON.parse(await f.text());
+    if (data.emonexus_design !== 1) throw new Error("not an EmoNexus design file");
+  } catch (e) { $("reg").textContent = "Refused: " + e.message; return; }
+  const langs = [...new Set(data.emoglyphs.flatMap((g) => Object.keys(g.labels)))].sort();
+  $("lang").innerHTML = langs.map((l) => "<option>" + l + "</option>").join("");
+  $("reg").textContent = "Registry " + data.home_registry.name + " · " + data.home_registry.identity.slice(0, 12) + "…";
+  draw();
+};
+$("lang").onchange = () => data && draw();
+</script>

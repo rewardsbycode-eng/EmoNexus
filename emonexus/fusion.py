@@ -26,6 +26,7 @@ from .errors import Refusal
 from .font import build_house_font
 from .images import export_images as _export_images
 from .ingredients import read_recipe
+from .house import check_confirmed_by, check_house_names
 from .project import RUNG_TEXT, check_address, check_name, glyph_name_for
 
 _LANG = re.compile(r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$")
@@ -40,12 +41,13 @@ def set_rung(entry, rung, note):
     entry["rung_note"] = f"rung {rung} ({RUNG_TEXT[rung]}): {note}"
 
 
-def declare(project, ingredients, name, meaning, address=None, lang="en"):
+def declare(project, ingredients, name, meaning, address=None, lang="en", confirmed_by=None):
     recipe = read_recipe(ingredients)
     name = check_name(name)
+    confirmed_by = check_confirmed_by(confirmed_by, f"name {name!r}")
     if not isinstance(meaning, str) or not meaning.strip():
         raise Refusal("NAME_INVALID", "a fusion must state its meaning")
-    meaning = unicodedata.normalize("NFC", meaning.strip())
+    meaning = check_house_names(unicodedata.normalize("NFC", meaning.strip()), "meaning")
     check_lang(lang)
     for e in project.entries:
         if e["name"].casefold() == name.casefold():
@@ -69,13 +71,14 @@ def declare(project, ingredients, name, meaning, address=None, lang="en"):
         "name": name,
         "meaning": meaning,
         "recipe": recipe,
-        "labels": {lang: {"name": name, "meaning": meaning}},
+        "labels": {lang: {"name": name, "meaning": meaning, "confirmed_by": confirmed_by}},
+        "name_confirmed_by": confirmed_by,
         "status": "declared",
     }
     set_rung(entry, 1, "recipe read and checked against the Unicode database")
     project.entries.append(entry)
     project.save()
-    project.receipt("fusion_declared", address=entry["address"], name=name,
+    project.receipt("fusion_declared", address=entry["address"], name=name, name_confirmed_by=confirmed_by,
                     recipe_code_points=list(_recipe_key(recipe)), unicode_version=unicodedata.unidata_version)
     return entry
 
@@ -141,7 +144,7 @@ def check_lang(lang):
         raise Refusal("BAD_LANGUAGE_TAG", repr(lang))
 
 
-def set_label(project, key, lang, name, meaning):
+def set_label(project, key, lang, name, meaning, confirmed_by=None):
     """The Label: the part that translates. Labels are written by people;
     EmoNexus records them, it does not machine-translate them."""
     entry = project.get(key)
@@ -150,9 +153,13 @@ def set_label(project, key, lang, name, meaning):
     meaning = unicodedata.normalize("NFC", (meaning or "").strip())
     if not name or not meaning:
         raise Refusal("NAME_INVALID", "a label needs both a name and a meaning")
-    entry.setdefault("labels", {})[lang] = {"name": name, "meaning": meaning}
+    name = check_name(name, label=f"{lang} label")
+    check_house_names(meaning, f"{lang} meaning")
+    confirmed_by = check_confirmed_by(confirmed_by, f"{lang} label {name!r}")
+    entry.setdefault("labels", {})[lang] = {"name": name, "meaning": meaning, "confirmed_by": confirmed_by}
     project.save()
-    project.receipt("label_set", address=entry["address"], lang=lang, name=name, meaning=meaning)
+    project.receipt("label_set", address=entry["address"], lang=lang, name=name, meaning=meaning,
+                    confirmed_by=confirmed_by)
     return entry
 
 

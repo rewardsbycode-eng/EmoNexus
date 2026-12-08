@@ -2,7 +2,8 @@
 with their registry identity attached.
 
 The bundle holds the house font (TTF, plus WOFF2 when `brotli` is
-installed), the image set, the registry and receipt book as open JSON, the
+installed), a UFO 3 source for font editors, `design-tools/emoglyphs.json`
+for the Figma plugin and other design tools, the image set, the registry and receipt book as open JSON, the
 web plugin (`emoglyph.js` + `emonexus.css`), a surface page (`index.html`),
 and a `manifest.json` that names the home registry and hashes every file.
 A `.zip` of the bundle is deterministic: fixed timestamps, sorted names.
@@ -15,19 +16,34 @@ import zipfile
 from . import __version__
 from .canon import canonical_json, sha256_file, sha256_text
 from .errors import Refusal
+from .house import ACTIVATION_MARK, EMBLEM_FILES, credits, find_emblems, notice_text
 from .web import component_js, font_css, surface_html
 
 ZIP_TS = (2026, 12, 6, 0, 0, 0)
 
 
 def export_bundle(project, out_dir, make_zip=False):
+    """Build the bundle in a side folder, then move it into place, so a
+    failed export never leaves a half-written folder behind."""
+    final = out_dir.rstrip("/\\") or out_dir
+    if os.path.exists(final) and os.listdir(final) and not os.path.exists(os.path.join(final, "manifest.json")):
+        raise Refusal("EXPORT_DIR_NOT_EMPTY", f"{final}; choose an empty folder")
+    work = final + ".partial"
+    shutil.rmtree(work, ignore_errors=True)
+    try:
+        mh, zpath = _export(project, work, make_zip, zip_path=final + ".zip")
+    except BaseException:
+        shutil.rmtree(work, ignore_errors=True)
+        raise
+    shutil.rmtree(final, ignore_errors=True)
+    os.replace(work, final)
+    return final, mh, zpath
+
+
+def _export(project, out_dir, make_zip, zip_path):
     hf = project.reg.get("house_font")
     if not hf:
         raise Refusal("FONT_MISMATCH", "no house font built yet; run `emonexus build`")
-    if os.path.exists(out_dir) and os.listdir(out_dir):
-        if not os.path.exists(os.path.join(out_dir, "manifest.json")):
-            raise Refusal("ALREADY_A_PROJECT", f"{out_dir} is not empty and is not an EmoNexus export; choose an empty folder")
-        shutil.rmtree(out_dir)
     os.makedirs(os.path.join(out_dir, "fonts"), exist_ok=True)
     font_src = os.path.join(project.dir, hf["file"])
     shutil.copyfile(font_src, os.path.join(out_dir, "fonts", "emonexus-house-font.ttf"))
@@ -47,14 +63,30 @@ def export_bundle(project, out_dir, make_zip=False):
             dst = os.path.join(out_dir, "images", e["glyph_name"], os.path.basename(src))
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copyfile(src, dst)
+    from .plugins import write_design_json, write_ufo
+    write_ufo(project, os.path.join(out_dir, "font-editors", "EmoNexusHouseFont.ufo"))
+    os.makedirs(os.path.join(out_dir, "design-tools"), exist_ok=True)
+    write_design_json(project, os.path.join(out_dir, "design-tools", "emoglyphs.json"))
     shutil.copyfile(project.registry_path, os.path.join(out_dir, "registry.json"))
     shutil.copyfile(project.book_path, os.path.join(out_dir, "receipts.jsonl"))
     with open(os.path.join(out_dir, "emonexus.css"), "w", encoding="utf-8") as f:
         f.write(font_css("fonts/emonexus-house-font.ttf", woff2))
     with open(os.path.join(out_dir, "emoglyph.js"), "w", encoding="utf-8") as f:
         f.write(component_js())
+    emblems = find_emblems(project.emblem_dir)
+    for reg, src in emblems.items():
+        os.makedirs(os.path.join(out_dir, "emblem"), exist_ok=True)
+        shutil.copyfile(src, os.path.join(out_dir, "emblem", EMBLEM_FILES[reg]))
+    cr = credits(project)
+    with open(os.path.join(out_dir, "NOTICE.txt"), "w", encoding="utf-8") as f:
+        f.write(notice_text(project))
+    credit_lines = [f"{p['name']} — {p['authors']} ({p['license']})" for p in cr["open_source_parts"]]
+    credit_lines += [f"Ingredient shapes from {x['font']} ({x['file']}): {', '.join(x['used_for'])}"
+                     for x in cr["ingredient_outline_fonts"]]
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(surface_html(project.reg))
+        f.write(surface_html(project.reg,
+                             emblem_href=f"emblem/{EMBLEM_FILES['public_face']}" if "public_face" in emblems else None,
+                             claim_scope=cr["claim_scope"], credit_lines=credit_lines))
     files = {}
     for dp, _, fns in os.walk(out_dir):
         for fn in fns:
@@ -67,6 +99,9 @@ def export_bundle(project, out_dir, make_zip=False):
         "made_with": f"EmoNexus {__version__}",
         "home_registry": {"name": project.reg.get("name"), "identity": project.reg["identity"]},
         "license": "Apache-2.0",
+        "mark": ACTIVATION_MARK,
+        "emblem": sorted(emblems) or "not supplied (the emblem image files are not in this registry's .emonexus/emblem/)",
+        "credits": cr,
         "emoglyphs": [{"address": e["address"], "name": e["name"], "rung": e.get("rung"), "status": e["status"]}
                       for e in project.entries if e.get("artwork")],
         "files": dict(sorted(files.items())),
@@ -77,7 +112,7 @@ def export_bundle(project, out_dir, make_zip=False):
     mhash = sha256_file(os.path.join(out_dir, "manifest.json"))
     zpath = None
     if make_zip:
-        zpath = out_dir.rstrip("/\\") + ".zip"
+        zpath = zip_path
         with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
             for rel in sorted(list(files) + ["manifest.json"]):
                 zi = zipfile.ZipInfo(rel, date_time=ZIP_TS)
@@ -87,4 +122,4 @@ def export_bundle(project, out_dir, make_zip=False):
                     z.writestr(zi, f.read())
     project.receipt("export_sent", manifest_sha256=mhash, files=len(files) + 1,
                     zip_sha256=sha256_file(zpath) if zpath else None)
-    return out_dir, mhash, zpath
+    return mhash, zpath

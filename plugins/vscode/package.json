@@ -1,0 +1,26 @@
+{
+  "name": "emonexus",
+  "displayName": "EmoNexus",
+  "description": "EmoNexus emoglyphs in VS Code: insert them, see their names and meanings on hover, and read their labels inline. A product of MathSphere Nexus.",
+  "version": "0.2.0",
+  "publisher": "mathspherenexus",
+  "license": "Apache-2.0",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "emonexus.insert", "title": "EmoNexus: Insert Emoglyph" },
+      { "command": "emonexus.copyAsLabels", "title": "EmoNexus: Copy Selection as Label Text" },
+      { "command": "emonexus.reload", "title": "EmoNexus: Reload Registry" }
+    ],
+    "configuration": {
+      "title": "EmoNexus",
+      "properties": {
+        "emonexus.labelLanguage": { "type": "string", "default": "", "description": "Language tag for labels (empty: VS Code's display language, then en)." },
+        "emonexus.showInlineLabels": { "type": "boolean", "default": true, "description": "Show each emoglyph's label beside it (the label road), since editor fonts rarely carry the house font." }
+      }
+    }
+  }
+}

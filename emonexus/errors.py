@@ -14,6 +14,8 @@ class Refusal(Exception):
         "TOO_MANY_INGREDIENTS": "a fusion takes at most four ingredients",
         "RECIPE_ALREADY_FUSED": "this exact recipe is already fused in this registry",
         "NAME_INVALID": "the name breaks the naming rule",
+        "HOUSE_NAME_MISSPELLED": "a house name must be written exactly as the House Naming Law settles it",
+        "NAME_NOT_CONFIRMED": "a coined name is recorded only once its exact spelling is confirmed by the owner",
         "NAME_TAKEN": "another emoglyph in this registry already has this name",
         "ADDRESS_TAKEN": "the address is already assigned in this registry",
         "ADDRESS_OUT_OF_RANGE": "addresses must sit in the Private Use Area U+E000–U+F8FF",
@@ -36,6 +38,12 @@ class Refusal(Exception):
         "PARSE_FAILED": "the input could not be read in the stated form",
         "ROUND_TRIP_FAILED": "the translation did not survive the round trip back to its source",
         "ENGINE_ROUTE_NOT_BUILT": "that Engine route is not built",
+        "EXPORT_DIR_NOT_EMPTY": "the export folder is not empty and is not an earlier EmoNexus export",
+        "UNSUPPORTED_CONSTRUCT": "the program uses something outside the Engine's supported subset",
+        "BEHAVIOUR_MISMATCH": "the translated program did not behave like the source",
+        "RUNTIME_UNAVAILABLE": "a runtime needed to prove the translation is not installed",
+        "PHRASE_MISSING": "the phrasebook has no accepted translation for this text",
+        "UNKNOWN_PROPOSAL": "no pending proposal with that number",
         "REGISTRY_INVALID": "the registry file is malformed",
     }
 

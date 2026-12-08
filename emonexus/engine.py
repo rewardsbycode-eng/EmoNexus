@@ -8,13 +8,13 @@ Every translation carries its proof: the source fingerprint (SHA-256 of
 the decoded text), the output, and a round trip — the output is decoded
 back and must equal the source exactly, or the run is refused.
 
-What is NOT built, and why (stated, never faked):
-    * program translation (Python -> Node -> Rust): keeping a program's
-      behaviour across languages needs a compiler-grade translator per pair
-      plus a test harness to prove it; none is built here.
-    * human-language translation (English -> Spanish): no deterministic
-      method exists; labels are written by people and recorded with
-      `emonexus label`, never machine-translated by EmoNexus.
+The other two roads live in their own modules:
+    * programs: engine_program.py — Python -> JavaScript (Node), a fixed
+      AST translation of a stated subset, behaviour proven by running both.
+      Rust and the reverse directions are not built.
+    * human languages: phrasebook.py — translations served only from
+      entries a person accepted; outside proposers (AI included) may suggest,
+      never decide (Principle 8).
 """
 import ast
 import html as _html
@@ -27,8 +27,8 @@ from .errors import Refusal
 
 FORMS = ["text", "codepoints", "utf8", "utf16", "python", "javascript", "rust", "json", "html"]
 NOT_BUILT = {
-    "program": "program translation (e.g. python -> rust) is not built: it needs a per-pair translator and a test harness to prove behaviour",
-    "human": "human-language translation is not built: labels are written by people (`emonexus label`), never machine-translated",
+    "program": "programs go through `emonexus program` (built: python -> javascript; not built: rust, and the reverse directions)",
+    "human": "human languages go through `emonexus phrase` (the phrasebook: person-accepted entries, proposals under Principle 8)",
 }
 
 _SIMPLE = {"\\": "\\\\", '"': '\\"', "\n": "\\n", "\r": "\\r", "\t": "\\t"}

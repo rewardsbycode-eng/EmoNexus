@@ -1,0 +1,18 @@
+EmoNexus
+A product of MathSphere Nexus.
+
+"A product of MathSphere Nexus" claims the product: the house engineered it,
+created it, and stands behind it. It does not claim authorship of the
+open-source parts inside it, which keep their own authorship:
+
+  - fontTools — the fontTools authors (MIT)
+  - skia-pathops — the skia-pathops authors and Google (Skia) (BSD-3-Clause)
+  - Pillow — Jeffrey A. Clark and contributors (MIT-CMU)
+  - Playwright (optional, surface check) — Microsoft (Apache-2.0)
+  - Brotli (optional, WOFF2) — Google (MIT)
+
+Glyph artwork drawn with the swirl-v1 method takes ingredient shapes from
+outline fonts installed where it runs; every export's NOTICE.txt names those
+fonts, and their shapes keep their own authorship and licences.
+
+EmoNexus is licensed under the Apache License, Version 2.0 (see LICENSE).

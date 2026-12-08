@@ -1,3 +1,0 @@
-/* EmoNexus house font. Apache-2.0. */
-@font-face { font-family: "EmoNexus House Font"; src: url("fonts/emonexus-house-font.woff2") format("woff2"), url("fonts/emonexus-house-font.ttf") format("truetype"); unicode-range: U+E000-F8FF; font-display: block; }
-.emonexus { font-family: "EmoNexus House Font", system-ui, sans-serif; }

@@ -22,7 +22,8 @@ def font_css(font_url, woff2_url=None, family="EmoNexus House Font") -> str:
             f'.emonexus {{ font-family: "{family}", system-ui, sans-serif; }}\n')
 
 
-def surface_html(registry: dict, image_dir="images", font_css_href="emonexus.css", js_src="emoglyph.js") -> str:
+def surface_html(registry: dict, image_dir="images", font_css_href="emonexus.css", js_src="emoglyph.js",
+                 emblem_href=None, claim_scope="", credit_lines=()) -> str:
     """A house surface: the registry shown through the display rule, with labels
     in every recorded language and a field to type emoglyphs as real text."""
     entries = [e for e in registry["entries"] if e.get("artwork")]
@@ -50,7 +51,10 @@ main{{padding:8px 32px 40px;max-width:1100px}}
 .meta{{font-size:12px;color:var(--muted);margin-top:8px}} .chip{{display:inline-block;padding:1px 8px;border-radius:99px;background:#f0edff;color:var(--accent);font-size:12px}}
 textarea{{width:100%;min-height:90px;font-size:40px;padding:10px;border:1px solid var(--line);border-radius:12px}}
 .labeled{{margin-top:8px;font-size:14px;color:var(--muted)}}
+.mark{{display:flex;align-items:center;gap:10px;padding:14px 32px 0;font-size:13px;font-weight:600;color:var(--accent)}}
+footer{{padding:8px 32px 32px;max-width:1100px;font-size:12px;color:var(--muted)}} footer ul{{padding-left:18px;margin:4px 0}}
 </style></head><body>
+<div class="mark">{f'<img src="{html.escape(emblem_href)}" alt="MathSphere Nexus emblem" height="40">' if emblem_href else ''}<span>A product of MathSphere Nexus</span></div>
 <header><h1>{title}</h1><div class="sub">Registry identity {html.escape(registry['identity'])}</div></header>
 <main>
 <div class="bar"><label for="lang">Label language</label><select id="lang">{''.join(f'<option>{html.escape(l)}</option>' for l in langs)}</select>
@@ -61,6 +65,7 @@ textarea{{width:100%;min-height:90px;font-size:40px;padding:10px;border:1px soli
 <textarea id="field" class="emonexus" spellcheck="false"></textarea>
 <div class="labeled" id="labeled"></div>
 </main>
+<footer><p>{html.escape(claim_scope)}</p><ul>{''.join(f'<li>{html.escape(l)}</li>' for l in credit_lines)}</ul></footer>
 <script src="{js_src}"></script>
 <script>
 const DATA = {json.dumps(data, ensure_ascii=False)};

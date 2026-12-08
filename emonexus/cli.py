@@ -15,14 +15,19 @@ def _p(args):
 
 
 def cmd_init(a):
-    p = Project.init(a.dir, a.name)
-    print(f"Registry created: {p.reg['name']}\n  identity {p.reg['identity']}\n  at {p.dir}")
+    from .house import activation_text, find_emblems
+    p = Project.init(a.dir, a.name, confirmed_by=a.confirmed_by)
+    os.makedirs(p.emblem_dir, exist_ok=True)
+    print(activation_text(find_emblems(p.emblem_dir)))
+    print(f"Registry created: {p.reg['name']} (spelling confirmed by {p.reg['name_confirmed_by']})"
+          f"\n  identity {p.reg['identity']}\n  at {p.dir}")
 
 
 def cmd_fuse(a):
     """Steps 1-6 in one go: declare, draw, build. (8 and 7 follow with export/verify.)"""
     p = _p(a)
-    e = fusion.declare(p, a.ingredients, a.name, a.meaning, address=a.address, lang=a.lang)
+    e = fusion.declare(p, a.ingredients, a.name, a.meaning, address=a.address, lang=a.lang,
+                       confirmed_by=a.confirmed_by)
     print(f"declared {e['address']} {e['name']!r}  ({' + '.join(i['char'] + ' ' + i['code_point'] for i in e['recipe'])})")
     if a.no_draw:
         return
@@ -39,7 +44,8 @@ def cmd_fuse(a):
 
 def cmd_declare(a):
     p = _p(a)
-    e = fusion.declare(p, a.ingredients, a.name, a.meaning, address=a.address, lang=a.lang)
+    e = fusion.declare(p, a.ingredients, a.name, a.meaning, address=a.address, lang=a.lang,
+                       confirmed_by=a.confirmed_by)
     print(f"declared {e['address']} {e['name']!r}")
 
 
@@ -85,7 +91,7 @@ def cmd_verify(a):
 
 
 def cmd_label(a):
-    e = fusion.set_label(_p(a), a.glyph, a.lang, a.name, a.meaning)
+    e = fusion.set_label(_p(a), a.glyph, a.lang, a.name, a.meaning, confirmed_by=a.confirmed_by)
     print(f"{e['address']} [{a.lang}] {a.name} — {a.meaning}")
 
 
@@ -151,21 +157,75 @@ def cmd_describe(a):
 
 
 def cmd_routes(a):
-    print("Built (deterministic, round-trip proven):")
+    print("Character-code road (`emonexus translate`, deterministic, round-trip proven):")
     print("  " + ", ".join(engine.FORMS) + ", label:<lang>")
-    print("Not built:")
-    for k, v in engine.NOT_BUILT.items():
-        print(f"  {k}: {v}")
+    print("Program road (`emonexus program`, deterministic, behaviour proven by running both):")
+    print("  python -> javascript (a stated subset; see `emonexus program --help`)")
+    print("Human-language road (`emonexus phrase`, deterministic from person-accepted entries):")
+    print("  any language pair; outside proposers (AI included) may suggest, a person accepts")
+    print("Not built: python -> rust, javascript -> python, rust -> anything.")
+
+
+def cmd_program(a):
+    from .engine_program import translate_program
+    try:
+        p = Project.open(a.dir)
+    except Refusal:
+        p = None
+    src = sys.stdin.read() if a.file == "-" else open(a.file, encoding="utf-8").read()
+    js, proof = translate_program(src, a.src, a.dst)
+    if a.out:
+        with open(a.out, "w", encoding="utf-8") as f:
+            f.write(js)
+        print(f"wrote {a.out}")
+    else:
+        sys.stdout.write(js)
+    print(json.dumps(proof, indent=2, ensure_ascii=False), file=sys.stderr)
+    if p is not None:
+        p.receipt("translation_run", route=proof["route"], source_sha256=proof["source_sha256"],
+                  output_sha256=proof["output_sha256"], behaviour=proof["behaviour"])
+
+
+def cmd_phrase(a):
+    from .phrasebook import Phrasebook
+    pb = Phrasebook(_p(a))
+    if a.action == "add":
+        e = pb.add(a.src, a.dst, a.source, a.target, a.confirmed_by)
+        print(f"{a.src}>{a.dst}: {a.source!r} -> {e['text']!r} (confirmed by {e['confirmed_by']})")
+    elif a.action == "translate":
+        text = sys.stdin.read() if a.source == "-" else a.source
+        out, proof = pb.translate(text, a.src, a.dst)
+        print(out)
+        if a.proof:
+            print(json.dumps(proof, indent=2, ensure_ascii=False), file=sys.stderr)
+    elif a.action == "propose":
+        pr = pb.propose(a.source, a.src, a.dst, command=a.with_cmd, proposal=a.target, assistant=a.assistant)
+        print(f"proposal #{pr['n']} ({pr['assistant']}): {pr['proposal']!r} — pending; "
+              f"accept with `emonexus phrase accept {pr['n']} --confirmed-by <person>`")
+    elif a.action == "accept":
+        e = pb.accept(int(a.source), a.confirmed_by, edited=a.target)
+        print(f"accepted: {e['text']!r} (confirmed by {e['confirmed_by']}, {e['via']})")
+    elif a.action == "reject":
+        pb.reject(int(a.source), a.confirmed_by)
+        print(f"rejected #{a.source}")
+    elif a.action == "list":
+        for k, t in sorted(pb.data["pairs"].items()):
+            for s, e in sorted(t.items()):
+                print(f"{k}  {s!r} -> {e['text']!r}  (confirmed by {e['confirmed_by']}; {e['via']})")
+        for pr in pb.data["proposals"]:
+            print(f"#{pr['n']} {pr['pair']}  {pr['source']!r} -> {pr['proposal']!r}  [{pr['status']}, by {pr['assistant']}]")
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="emonexus", description="EmoNexus — the fusion point.")
-    ap.add_argument("--version", action="version", version=f"EmoNexus {__version__}")
+    ap = argparse.ArgumentParser(prog="emonexus", description="EmoNexus — the fusion point. A product of MathSphere Nexus.")
+    ap.add_argument("--version", action="version", version=f"EmoNexus {__version__} — A product of MathSphere Nexus")
     ap.add_argument("-C", "--dir", default=".", help="host project folder (default: here)")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("init", help="create this project's own Registry and Receipt Book")
     s.add_argument("--name", required=True)
+    s.add_argument("--confirmed-by", required=True,
+                   help="who confirmed the exact spelling of the name (House Naming Law, section 3)")
     s.set_defaults(fn=cmd_init)
 
     def recipe_args(s):
@@ -174,6 +234,9 @@ def main(argv=None):
         s.add_argument("--meaning", required=True)
         s.add_argument("--address", help="a free Private Use address; default: the next free one")
         s.add_argument("--lang", default="en", help="language of the name and meaning (default en)")
+        s.add_argument("--confirmed-by", required=True,
+                       help="who confirmed the exact spelling of the name (House Naming Law, section 3)")
+
 
     s = sub.add_parser("fuse", help="declare, draw, build and render one emoglyph")
     recipe_args(s)
@@ -209,6 +272,8 @@ def main(argv=None):
     s.add_argument("--lang", required=True)
     s.add_argument("--name", required=True)
     s.add_argument("--meaning", required=True)
+    s.add_argument("--confirmed-by", required=True,
+                   help="who confirmed the exact spelling of the name (House Naming Law, section 3)")
     s.set_defaults(fn=cmd_label)
 
     s = sub.add_parser("publish", help="step 9: publish on a person's word (needs rung 7)")
@@ -251,7 +316,26 @@ def main(argv=None):
     s.add_argument("text")
     s.set_defaults(fn=cmd_describe)
 
-    s = sub.add_parser("routes", help="list the Engine's built and not-built routes")
+    s = sub.add_parser("program", help="the Engine's program road: python -> javascript, behaviour proven")
+    s.add_argument("file", help="a Python file, or - for stdin")
+    s.add_argument("--from", dest="src", default="python")
+    s.add_argument("--to", dest="dst", default="javascript")
+    s.add_argument("-o", "--out", help="write the JavaScript here (default: stdout); the proof goes to stderr")
+    s.set_defaults(fn=cmd_program)
+
+    s = sub.add_parser("phrase", help="the Engine's human-language road: the phrasebook")
+    s.add_argument("action", choices=["add", "translate", "propose", "accept", "reject", "list"])
+    s.add_argument("source", nargs="?", default="", help="the text (or proposal number for accept/reject)")
+    s.add_argument("target", nargs="?", help="the translation (add), a typed proposal (propose), or an edit (accept)")
+    s.add_argument("--from", dest="src", default="en")
+    s.add_argument("--to", dest="dst", default="es")
+    s.add_argument("--confirmed-by", help="the person who accepts (add, accept, reject)")
+    s.add_argument("--with", dest="with_cmd", help="propose: a command that reads the text on stdin and prints a suggestion")
+    s.add_argument("--assistant", help="propose: who or what made the suggestion")
+    s.add_argument("--proof", action="store_true")
+    s.set_defaults(fn=cmd_phrase)
+
+    s = sub.add_parser("routes", help="list the Engine's routes")
     s.set_defaults(fn=cmd_routes)
 
     a = ap.parse_args(argv)
