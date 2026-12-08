@@ -1,0 +1,49 @@
+"""Principle 3: if it fails, it says why. Every failure is a named refusal."""
+
+
+class Refusal(Exception):
+    """A named refusal. `code` is a stable, machine-readable name."""
+
+    CODES = {
+        "NOT_A_PROJECT": "no EmoNexus registry here; run `emonexus init` first",
+        "ALREADY_A_PROJECT": "this folder already has its own registry",
+        "BAD_INGREDIENT": "an ingredient could not be read as a character or code point",
+        "UNASSIGNED_CODE_POINT": "an ingredient is not an assigned Unicode character",
+        "INGREDIENT_IS_PRIVATE_USE": "Private Use code points mean different things in different registries; they cannot be ingredients",
+        "TOO_FEW_INGREDIENTS": "a fusion needs at least two ingredients",
+        "TOO_MANY_INGREDIENTS": "a fusion takes at most four ingredients",
+        "RECIPE_ALREADY_FUSED": "this exact recipe is already fused in this registry",
+        "NAME_INVALID": "the name breaks the naming rule",
+        "NAME_TAKEN": "another emoglyph in this registry already has this name",
+        "ADDRESS_TAKEN": "the address is already assigned in this registry",
+        "ADDRESS_OUT_OF_RANGE": "addresses must sit in the Private Use Area U+E000–U+F8FF",
+        "ADDRESS_SPACE_FULL": "every Private Use address in this registry is assigned",
+        "UNKNOWN_GLYPH": "no emoglyph with that address or name in this registry",
+        "NO_OUTLINE_SOURCE": "no outline font available here carries this ingredient",
+        "ARTWORK_INVALID": "the artwork master is malformed",
+        "ARTWORK_MISSING": "the emoglyph has no artwork yet",
+        "HASH_MISMATCH": "a file's hash does not match the registry",
+        "RECIPE_MISMATCH": "a recipe entry does not match the Unicode database",
+        "CHAIN_BROKEN": "the receipt book's hash chain is broken",
+        "FONT_MISMATCH": "the house font does not carry the glyph the registry says",
+        "NOT_VERIFIED": "the emoglyph has not passed verification (rung 7)",
+        "NOT_EXPORTED": "the image set has not been exported",
+        "SURFACE_UNAVAILABLE": "no browser surface is available to run the real entry-point check",
+        "SURFACE_RENDER_FAILED": "the character did not render from the house font on the surface",
+        "BAD_LANGUAGE_TAG": "language tags must be BCP 47 shaped, like en, es, pt-BR",
+        "BAD_FORM": "unknown character-code form",
+        "PARSE_FAILED": "the input could not be read in the stated form",
+        "ROUND_TRIP_FAILED": "the translation did not survive the round trip back to its source",
+        "ENGINE_ROUTE_NOT_BUILT": "that Engine route is not built",
+        "REGISTRY_INVALID": "the registry file is malformed",
+    }
+
+    def __init__(self, code: str, detail: str = ""):
+        if code not in self.CODES:
+            raise ValueError(f"unknown refusal code {code}")
+        self.code = code
+        self.detail = detail
+        msg = f"REFUSED {code}: {self.CODES[code]}"
+        if detail:
+            msg += f" — {detail}"
+        super().__init__(msg)

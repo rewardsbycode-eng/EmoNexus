@@ -58,22 +58,92 @@ road — into any project that takes it, as its add-on design intends.
    resolution. It never assigns an address, never passes a verification, never
    strikes a stamp.
 
-## Status — prototype v0.1 (2026-12-06)
+## Status — v0.2 (2026-12-08): the tool is built
 
-What stands today is a **proven prototype**, not a finished tool:
+The prototype of 2026-12-06 proved one glyph by hand. v0.2 is the working
+tool: a Python package and `emonexus` command that runs all nine steps for
+any recipe, in any host project.
 
-- `build_emonexus.py` — the deterministic build script (fonttools + Pillow).
+```sh
+pip install -e ".[surface,woff2]"      # fonttools, skia-pathops, Pillow (+ Playwright, brotli)
+cd your-project
+emonexus init --name "My House"        # this download's own Registry + Receipt Book
+emonexus fuse ⚙ U+1FA9B --name "Settings Mark" --meaning "gear and screwdriver, fused"
+emonexus label "Settings Mark" --lang es --name "Marca de Ajustes" --meaning "engranaje y destornillador"
+emonexus verify --surface              # local checks (rung 3), then a real browser (rung 7)
+emonexus publish U+E001 --by "AVS"     # step 9, on a person's word (rung 9)
+emonexus export out/ --zip             # font, images, registry, receipts, web plugin
+emonexus translate "$(printf '\uE001')" --to label:es   # the Engine's label road
+```
+
+A built demo is in `examples/demo-export/` (open `index.html`);
+`examples/make_demo.sh` rebuilds it with the commands above.
+`python -m pytest tests` runs 57 tests, including the browser surface check
+and a check that `build_emonexus.py` still reproduces the v0.1 prototype
+byte for byte.
+
+### The 18 components — what is built
+
+| # | Component | Where | State |
+|---|-----------|-------|-------|
+| 1 | Ingredients | `ingredients.py` | Built. Any assigned Unicode character, one pool; given as the character or `U+XXXX`. Private Use and unassigned code points are refused by name. 2–4 per recipe. |
+| 2 | Fusion Point | `fusion.declare` | Built. The only way an entry enters the registry. |
+| 3 | Emoglyph | registry entry | Built. One address, one name, one meaning. |
+| 4 | Glyph Artwork | `artwork.py` | Built. `swirl-v1`: ingredient outlines from installed outline fonts, placed as streams, swirl-warped, unioned into one outline. Hand-drawn masters also accepted. |
+| 5 | Address | `project.py` | Built. Next free Private Use code point from U+E001 (U+E000 is left unassigned, as in v0.1); explicit addresses checked. |
+| 6 | Registry | `.emonexus/registry.json` | Built. Address, name, meaning, recipe, artwork hash and provenance, labels, rung, status. |
+| 7 | Recipe | registry entry | Built. Code points, Unicode names, and for swirl art the source font and its SHA-256 per ingredient, so it can be re-derived. |
+| 8 | House Font | `font.py` | Built. Byte-identical rebuilds (fixed timestamps); TTF, plus WOFF2 on export. |
+| 9 | Display Rule | `web/emoglyph.js` | Built. `<emo-glyph>`: font first, image if the font is absent, label text if neither. |
+| 10 | Image Road | `images.py` | Built. PNG 16–512 px rendered from the house font itself, plus SVG from the master. |
+| 11 | Label | `emonexus label` | Built. Per-language name and meaning (BCP 47 tags). Written by people, not machine-translated. |
+| 12 | Naming Rule | `project.check_name` | Built as stated below; see open items. |
+| 13 | Verification | `verify.py` | Built. Chain, uniqueness, recipe vs Unicode, artwork/font/image hashes, font outline equals master, re-derivation where the source fonts are present, and the surface check: the character is typed into a real Chromium text field, must render the glyph (ink overlap ≥ 0.80 with its own image) and must fall back to the image when the font is withheld. |
+| 14 | Open Terms | `LICENSE` | Apache 2.0. |
+| 15 | Engine | `engine.py` | **Partly built.** The character-code road is built: text ⇄ code points, UTF-8, UTF-16, Python, JavaScript, Rust, JSON, HTML, and `label:<lang>`, each run round-trip proven and receipted. Program translation and human-language translation are **not built**; the Engine refuses them with `ENGINE_ROUTE_NOT_BUILT` rather than fake them. |
+| 16 | Local Registry | `emonexus init` | Built. Identity = SHA-256 of the genesis receipt (which carries a birth nonce), so two downloads are always two houses. |
+| 17 | Receipt Book | `.emonexus/receipts.jsonl` | Built. Hash-chained, same law as the v0.1 book (which verifies with this code). Records declarations, drawings, builds, exports, labels, verifications passed *and failed*, publications, translations, and AI assistance. |
+| 18 | Export and Plugin Road | `export.py` | Built for the web: bundle with `manifest.json` naming the home registry and hashing every file, deterministic zip, `emoglyph.js` + `emonexus.css`, surface page. Editor plugins (font editors, text editors, design tools) are **not built**. |
+
+Principle 8 is built as `emonexus assist`: it receipts assistance used at a
+clash point and changes no registry state.
+
+### Rungs as the tool grades them
+
+1 at declaration (recipe read) · 3 when the local checks pass · 7 when the
+surface check passes · 8 when a check fails (with the refusal named in the
+note) · 9 on `publish`, which needs rung 7 and a person's name.
+
+### Open items — stated plainly
+
+- **The house naming law is not in this repo.** The Naming Rule built here
+  is a stand-in: NFC, 1–64 letters/digits of any script, spaces, hyphens,
+  apostrophes, unique by casefold. Replace it when the law is supplied.
+- **The ingredient-pool amendment** (blueprint v2, "proposed, not ruled")
+  is unchanged on paper. The tool already reads all characters as one pool,
+  which is what component 1 says either way.
+- **Stage B on a house surface.** The surface check runs in EmoNexus's own
+  browser surface, not inside EstoIgnisForge (private, not in this repo).
+- **Swirl art quality depends on the outline fonts installed.** Where only
+  Unifont carries an ingredient (e.g. U+1FA9B SCREWDRIVER), its outline is
+  pixel-style. Add better fonts with `--source-font`, or supply a hand-drawn
+  master with `--artwork`.
+- **Emoji colour.** The house font is monochrome outlines; colour emoji
+  ingredients contribute their shape only.
+- **Order of steps 7 and 8.** Images are rendered before the surface check,
+  because step 7 checks the image fallback and needs the image to exist.
+- **MIT mentions.** `docs/` (drafts awaiting adoption) and the v0.1
+  prototype registry still say MIT. The docs are left for their owner to
+  amend; the prototype registry is hash-locked by its receipt, so it stays
+  as the historical record. Everything new is Apache 2.0.
+
+### The v0.1 prototype
+
+- `build_emonexus.py` — the deterministic build script (fonttools).
   Two independent builds produce a **byte-identical** font.
 - `prototype/` — the first fused glyph, the **Settings Mark** (GEAR U+2699 +
-  SCREWDRIVER U+1FA9B) at Private Use address **U+E001**, carried in a working
-  TrueType house font; its Registry entry (standing: rung 3, with rungs 7/9
-  awaiting a real house-surface run); its hash-chained Receipt Book; and a
-  rendered proof image.
-- `docs/` — the intro & blueprint, and the components-and-steps record
-  (18 components, 9 steps, the Engine, and the stated limits).
-
-Proven in the sandbox (Stage A). The house-surface run (Stage B) is future
-work, as is the Engine — the proof-carrying translation half of the design.
+  SCREWDRIVER U+1FA9B) at **U+E001**, its Registry entry (rung 3), its
+  hash-chained Receipt Book, and a rendered proof image. Kept as the record.
 
 ## License
 
