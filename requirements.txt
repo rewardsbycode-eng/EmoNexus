@@ -1,0 +1,4 @@
+fonttools>=4.40
+skia-pathops>=0.8
+Pillow>=10
+# optional: playwright (surface check), brotli (WOFF2), pytest (tests)

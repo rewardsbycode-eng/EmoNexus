@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "emonexus"
+version = "0.2.0"
+description = "EmoNexus — the fusion point. Deterministic emoglyph fusion: registry, receipt book, house font, image road, display rule, and the Engine's character-code road."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+  "fonttools>=4.40",
+  "skia-pathops>=0.8",
+  "Pillow>=10",
+]
+
+[project.optional-dependencies]
+surface = ["playwright>=1.40"]
+woff2 = ["brotli>=1.0"]
+test = ["pytest>=7"]
+
+[project.scripts]
+emonexus = "emonexus.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["emonexus*"]
+
+[tool.setuptools.package-data]
+emonexus = ["web/*"]

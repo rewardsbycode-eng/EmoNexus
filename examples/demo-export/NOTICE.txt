@@ -1,0 +1,15 @@
+A product of MathSphere Nexus
+
+"A product of MathSphere Nexus" claims the product: the house engineered it, created it, and stands behind it. It does not claim authorship of the open-source parts inside it, which keep their own authorship.
+
+Open-source parts:
+  - fontTools — the fontTools authors (MIT)
+  - skia-pathops — the skia-pathops authors and Google (Skia) (BSD-3-Clause)
+  - Pillow — Jeffrey A. Clark and contributors (MIT-CMU)
+  - Playwright (optional, surface check) — Microsoft (Apache-2.0)
+  - Brotli (optional, WOFF2) — Google (MIT)
+
+Ingredient outline fonts (shapes drawn from them keep their own authorship and license):
+  - DejaVu Sans (DejaVuSans.ttf, sha256 ae7b7855e115a596…): U+2699 in U+E001, U+2764 in U+E002
+  - FreeSerif (FreeSerif.ttf, sha256 c57bf5de095af4e0…): U+1F525 in U+E002
+  - Unifont Upper (unifont_upper.otf, sha256 f9a49517cb5a06e0…): U+1FA9B in U+E001

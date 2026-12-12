@@ -1,0 +1,32 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # This repository uses SHA-256 object IDs. actions/checkout initialises a
+      # SHA-1 repository and cannot fetch them ("couldn't find remote ref"),
+      # so the checkout is done by hand with the matching object format.
+      - name: Checkout (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}"
+          git fetch --depth=1 origin "${{ github.ref }}"
+          git checkout --detach FETCH_HEAD
+          git log -1 --format='checked out %H'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Outline fonts for the test ingredients
+        run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core fonts-freefont-ttf fonts-unifont
+      - name: Install
+        run: pip install -e ".[test,surface,woff2]"
+      - name: Browser for the surface check
+        run: python -m playwright install --with-deps chromium
+      - name: Tests
+        run: python -m pytest -q tests
