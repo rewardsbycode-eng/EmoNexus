@@ -32,11 +32,15 @@ def write_ufo(project, path):
         shutil.rmtree(path)
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     reg = project.reg
+    from .font import LICENCE_URLS, font_copyright, font_licence_description
+    from .fontlicence import house_font_terms
+    terms = house_font_terms(project)
     w = UFOWriter(path, formatVersion=3)
     w.writeInfo(type("Info", (), dict(
         familyName="EmoNexus House Font", styleName="Regular", unitsPerEm=UPM,
         ascender=ASCENT, descender=DESCENT, versionMajor=0, versionMinor=2,
-        copyright=ACTIVATION_MARK, openTypeNameLicense="Apache-2.0",
+        copyright=font_copyright(terms), openTypeNameLicense=font_licence_description(terms),
+        openTypeNameLicenseURL=LICENCE_URLS.get(terms["license"], ""),
         note=f"Home registry: {reg.get('name')} ({reg['identity']}). {ACTIVATION_MARK}.",
     ))())
     gs = w.getGlyphSet()

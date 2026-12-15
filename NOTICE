@@ -13,6 +13,12 @@ open-source parts inside it, which keep their own authorship:
 
 Glyph artwork drawn with the swirl-v1 method takes ingredient shapes from
 outline fonts installed where it runs; every export's NOTICE.txt names those
-fonts, and their shapes keep their own authorship and licences.
+fonts, their licences and copyright lines, and the house font built from them
+is released under the terms those fonts require (OFL-1.1 for the demo), with
+the full texts in the export's LICENSES/ folder.
+
+The licence texts shipped in emonexus/licences/ are: Apache-2.0, SIL OFL 1.1,
+GNU GPL 2 and 3, the GNU font exception, and the Bitstream Vera and Arev font
+licences (as carried in DejaVu Sans).
 
 EmoNexus is licensed under the Apache License, Version 2.0 (see LICENSE).

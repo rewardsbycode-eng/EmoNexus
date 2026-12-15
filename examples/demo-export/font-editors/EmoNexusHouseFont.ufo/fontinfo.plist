@@ -5,15 +5,19 @@
     <key>ascender</key>
     <integer>880</integer>
     <key>copyright</key>
-    <string>A product of MathSphere Nexus</string>
+    <string>EmoNexus house glyphs: the registry's owner; Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.
+Copyright (c) 2006 by Tavmjong Bah. All Rights Reserved.
+DejaVu changes are in public domain; Copyright © 1998-2023 Roman Czyborra, Paul Hardy, Qianqian Fang, Andrew Miller, Johnnie Weaver, David Corbett, Nils Moskopp, Rebecca Bettencourt, Minseo Lee, Ho-Seok Ee, et al.</string>
     <key>descender</key>
     <integer>-120</integer>
     <key>familyName</key>
     <string>EmoNexus House Font</string>
     <key>note</key>
-    <string>Home registry: Demo House (aea78fc5ea04f4a826992beaff657f1ad99a550c0e67fddfc1b0789c969be9da). A product of MathSphere Nexus.</string>
+    <string>Home registry: Demo House (6f4c858f776e824514a02738e338200eaf06cafe59711fbec5b6b4cffe951dd9). A product of MathSphere Nexus.</string>
     <key>openTypeNameLicense</key>
-    <string>Apache-2.0</string>
+    <string>This font is licensed under OFL-1.1. It holds modified outlines from DejaVu Sans (Bitstream-Vera). It holds modified outlines from Unifont Upper (OFL-1.1 OR GPL-2.0-or-later WITH Font-exception-2.0). Unifont shapes taken under its OFL-1.1 option. Shapes from Bitstream Vera / DejaVu: the Bitstream Vera and Arev notices travel with the font, its name must not contain Bitstream, Vera, Arev or Tavmjong Bah, and it may not be sold by itself. The house font and its UFO source are released under OFL-1.1 because they hold modified outlines from those fonts. EmoNexus's own code stays Apache-2.0; documents and pages that only use the font are not covered by the font's licence.</string>
+    <key>openTypeNameLicenseURL</key>
+    <string>https://openfontlicense.org</string>
     <key>styleName</key>
     <string>Regular</string>
     <key>unitsPerEm</key>

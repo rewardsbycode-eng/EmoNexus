@@ -28,6 +28,7 @@ from fontTools.ttLib import TTFont
 
 from .canon import canonical_json, sha256_file, sha256_text
 from .errors import Refusal
+from .fontlicence import classify_font
 
 FORMAT = "emonexus-artwork/1"
 UPM = 1000
@@ -43,11 +44,17 @@ STEP = 10                          # densify straight runs to this length
 CURVE_STEPS = 8
 
 # Preferred outline fonts, by file name, searched in the usual font folders.
+# Fonts whose licence lets a modified copy ship under the OFL come first;
+# GPL-only fonts (GNU FreeFont) come last, because a house font that holds a
+# GPL-only shape must itself be GPL (see fontlicence.py). Fonts whose licence
+# does not allow redistribution of modified outlines (Symbola, Segoe UI
+# Symbol, Apple Symbols) are not searched at all.
 PREFERRED = [
+    "NotoEmoji-Regular.ttf", "NotoEmoji[wght].ttf",
     "NotoSansSymbols2-Regular.ttf", "NotoSansSymbols-Regular.ttf", "NotoSans-Regular.ttf",
-    "DejaVuSans.ttf", "FreeSerif.ttf", "FreeSans.ttf", "Symbola.ttf",
-    "seguisym.ttf", "Apple Symbols.ttf",
+    "DejaVuSans.ttf",
     "unifont.otf", "unifont_upper.otf",
+    "FreeSerif.ttf", "FreeSans.ttf",
 ]
 FONT_DIRS = [
     "/usr/share/fonts", "/usr/local/share/fonts", os.path.expanduser("~/.fonts"),
@@ -134,8 +141,9 @@ def ingredient_outline(cp: int, sources):
         if not pen.contours:
             continue    # colour-bitmap or empty glyph: no outline here
         fam = font["name"].getDebugName(4) or os.path.basename(path)
+        lic = classify_font(path)
         return pen.contours, {"font": fam, "file": os.path.basename(path), "font_sha256": sha256_file(path),
-                              "glyph": gname}
+                              "glyph": gname, "license": lic["license"], "copyright": lic["copyright"]}
     raise Refusal("NO_OUTLINE_SOURCE", f"U+{cp:04X}; add a font that carries it with --source-font")
 
 

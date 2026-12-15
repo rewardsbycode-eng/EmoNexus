@@ -17,17 +17,21 @@
         "sources": [
           {
             "code_point": "U+2699",
+            "copyright": "Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.\nCopyright (c) 2006 by Tavmjong Bah. All Rights Reserved.\nDejaVu changes are in public domain",
             "file": "DejaVuSans.ttf",
             "font": "DejaVu Sans",
             "font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
-            "glyph": "uni2699"
+            "glyph": "uni2699",
+            "license": "Bitstream-Vera"
           },
           {
             "code_point": "U+1FA9B",
+            "copyright": "Copyright © 1998-2023 Roman Czyborra, Paul Hardy, Qianqian Fang, Andrew Miller, Johnnie Weaver, David Corbett, Nils Moskopp, Rebecca Bettencourt, Minseo Lee, Ho-Seok Ee, et al.",
             "file": "unifont_upper.otf",
             "font": "Unifont Upper",
             "font_sha256": "f9a49517cb5a06e02692b403bc21f96ea767128db52f089d31261a8968d3ace8",
-            "glyph": "cid53627"
+            "glyph": "cid53627",
+            "license": "OFL-1.1 OR GPL-2.0-or-later WITH Font-exception-2.0"
           }
         ]
       },
@@ -113,21 +117,25 @@
           "swirl_radius": 520,
           "swirl_strength": 0.95
         },
-        "sha256": "3c79dcc3d0270a3d59a08d0082f0db2383130542c0ac87ab566ffd683ad9efa2",
+        "sha256": "2ce50df4dfdf60cbacf984d92022a0d5a801cb4047acd11d2e4b09c07fe0d5ee",
         "sources": [
           {
             "code_point": "U+1F525",
-            "file": "FreeSerif.ttf",
-            "font": "FreeSerif",
-            "font_sha256": "c57bf5de095af4e070c2acb5bce634316409ed4203b5098f4fdadb691dc7b3d2",
-            "glyph": "fire"
+            "copyright": "Copyright © 1998-2023 Roman Czyborra, Paul Hardy, Qianqian Fang, Andrew Miller, Johnnie Weaver, David Corbett, Nils Moskopp, Rebecca Bettencourt, Minseo Lee, Ho-Seok Ee, et al.",
+            "file": "unifont_upper.otf",
+            "font": "Unifont Upper",
+            "font_sha256": "f9a49517cb5a06e02692b403bc21f96ea767128db52f089d31261a8968d3ace8",
+            "glyph": "cid52229",
+            "license": "OFL-1.1 OR GPL-2.0-or-later WITH Font-exception-2.0"
           },
           {
             "code_point": "U+2764",
+            "copyright": "Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.\nCopyright (c) 2006 by Tavmjong Bah. All Rights Reserved.\nDejaVu changes are in public domain",
             "file": "DejaVuSans.ttf",
             "font": "DejaVu Sans",
             "font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
-            "glyph": "uni2764"
+            "glyph": "uni2764",
+            "license": "Bitstream-Vera"
           }
         ]
       },
@@ -136,31 +144,31 @@
       "images": {
         "128.png": {
           "file": "build/images/emoglyph0002/emoglyph0002-128.png",
-          "sha256": "086f710256549773bd42edf55a4cb8792e7f030b0d58a7d1c8d4ed9c7c40aefb"
+          "sha256": "87b465d4f92a44959704648cfd10e828361960f51ac7a2ae0b76a7424d566156"
         },
         "16.png": {
           "file": "build/images/emoglyph0002/emoglyph0002-16.png",
-          "sha256": "c5aef3890ec35bdd1b4ef32ba2f69c7e46ad74a1e500dba3b126673766751d8f"
+          "sha256": "e5bf9479d22d8005fe859907a164f2ec8d78289b102a93e6afa87cab892ecbba"
         },
         "256.png": {
           "file": "build/images/emoglyph0002/emoglyph0002-256.png",
-          "sha256": "ae3cb801d1c5515bd7ee2dbd35db54e8973d79475cf9a924e7f47bb97e28f839"
+          "sha256": "048429a9bf36c6aebaf4b45e8a073ea666fa095643dabea9e6723383bd42d1e7"
         },
         "32.png": {
           "file": "build/images/emoglyph0002/emoglyph0002-32.png",
-          "sha256": "2b53384f725b3e066497d9016653c8c01fab0da61c41f42d5f52916755ab9a39"
+          "sha256": "4a885b9201b2a9ba9e88a7cc513d4e3e5e53e0d98d81024772b0eeae08677e55"
         },
         "512.png": {
           "file": "build/images/emoglyph0002/emoglyph0002-512.png",
-          "sha256": "2c97b952375ba061efeda798e3c981a64eae6adfe1d662fcd706a29debb29648"
+          "sha256": "0e41846d4a89bfe2cf36b1ddfe6099a2078a11d38d8c1af1adcd5f86923a9688"
         },
         "64.png": {
           "file": "build/images/emoglyph0002/emoglyph0002-64.png",
-          "sha256": "61b11974f47c0ee8b63ee1c6b1e52af790945c6fde5680f883d9daa7f0676a12"
+          "sha256": "92664fde9053a31d345f971d6f2396eec1953bb51f4b0cf100b6e250c0d56ac5"
         },
         "svg": {
           "file": "build/images/emoglyph0002/emoglyph0002.svg",
-          "sha256": "fe69e7521bfee45cf8fc6485c78dfb51bf1b60ca84bcc9001317efb8a32cb562"
+          "sha256": "12091249e375bc7a648e7d0d58cbf7e7e23924ce6610acef36ac1a5deab42079"
         }
       },
       "labels": {
@@ -191,12 +199,12 @@
         }
       ],
       "rung": 7,
-      "rung_note": "rung 7 (pass): surface check passed in Chromium 158.0.8127.88: typed, rendered (overlap 0.96), fallback shown",
+      "rung_note": "rung 7 (pass): surface check passed in Chromium 158.0.8127.88: typed, rendered (overlap 0.99), fallback shown",
       "status": "verified",
       "surface_check": {
         "browser": "Chromium 158.0.8127.88",
         "fallback": "image stands in when the font is absent",
-        "render_overlap": 0.96,
+        "render_overlap": 0.99,
         "typed_value": "U+E002"
       }
     }
@@ -208,9 +216,9 @@
       "U+E002"
     ],
     "file": "build/emonexus-house-font.ttf",
-    "sha256": "c19e10ca28cce573ce43891dbf3e152a8cf2846d80a617a102bfa9645231315c"
+    "sha256": "b5cfc4c168e24fae89b85f9be10556c5d27fabe48e929edc1f84f8ee6119002d"
   },
-  "identity": "aea78fc5ea04f4a826992beaff657f1ad99a550c0e67fddfc1b0789c969be9da",
+  "identity": "6f4c858f776e824514a02738e338200eaf06cafe59711fbec5b6b4cffe951dd9",
   "license": "Apache-2.0",
   "mark": "A product of MathSphere Nexus",
   "name": "Demo House",

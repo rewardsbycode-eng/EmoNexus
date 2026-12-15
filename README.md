@@ -107,7 +107,7 @@ byte. CI runs them on GitHub Actions. We are not GitHub. We are who we are.
 | 11 | Label | `emonexus label` | Built. Per-language name and meaning (BCP 47 tags). Written by people, not machine-translated. |
 | 12 | Naming Rule | `house.py`, `project.check_name` | Built from the House Naming Law (`docs/house-naming-law-v1-2026-12-07.md`): house names only in their settled forms (`HOUSE_NAME_MISSPELLED`), every coined name and label recorded with who confirmed its exact spelling (`--confirmed-by`, else `NAME_NOT_CONFIRMED`), names kept exactly as given. The repo's own text is tested against the law too. |
 | 13 | Verification | `verify.py` | Built. Chain, uniqueness, recipe vs Unicode, artwork/font/image hashes, font outline equals master, re-derivation where the source fonts are present, and the surface check: the character is typed into a real Chromium text field, must render the glyph (ink overlap ≥ 0.80 with its own image) and must fall back to the image when the font is withheld. |
-| 14 | Open Terms | `LICENSE` | Apache 2.0. |
+| 14 | Open Terms | `LICENSE`, `fontlicence.py` | Apache 2.0 for the code; the house font carries the terms its ingredient fonts require (see Open items). |
 | 15 | Engine | `engine.py`, `engine_program.py`, `phrasebook.py` | Built, three roads, all deterministic. **Character code:** text ⇄ code points, UTF-8, UTF-16, Python, JavaScript, Rust, JSON, HTML, `label:<lang>`, round-trip proven. **Programs:** Python → JavaScript (Node) for a stated subset (exact integers, strings, lists, dicts, functions, loops; no floats, classes, imports, exceptions, comprehensions); the source runs under Python and the translation under Node, and stdout plus exit (and error kind) must match or it is refused. **Human languages:** the phrasebook serves only person-accepted entries; any outside translator, AI included, may *propose* through `phrase propose --with <command>`, receipted as assistance, and nothing is used until a person accepts it. Not built: Rust as a program target, and the reverse program directions. |
 | 16 | Local Registry | `emonexus init` | Built. Identity = SHA-256 of the genesis receipt (which carries a birth nonce), so two downloads are always two houses. |
 | 17 | Receipt Book | `.emonexus/receipts.jsonl` | Built. Hash-chained, same law as the v0.1 book (which verifies with this code). Records declarations, drawings, builds, exports, labels, verifications passed *and failed*, publications, translations, and AI assistance. |
@@ -151,10 +151,24 @@ note) · 9 on `publish`, which needs rung 7 and a person's name.
   Code extension's logic runs under Node in the test suite and the UFO is
   read back with fontTools, but neither plugin has been run inside VS Code
   or Figma here, and no `.vsix` package has been built.
-- **Outline-font licences:** swirl artwork is drawn from installed fonts'
-  outlines (in this build: DejaVu Sans, FreeSerif, Unifont). Each export
-  names the fonts used; whether a glyph drawn from a font's outline carries
-  that font's licence terms is a question for the owner before shipping.
+- **Outline-font licences (checked 2026-12-15, not legal advice):** swirl
+  artwork copies and warps outlines from installed fonts, so the house font
+  holds modified copies of those fonts' outline data and must carry their
+  terms. `emonexus/fontlicence.py` reads each source font's own licence
+  record, stores it in the recipe, and sets the house font's licence from it:
+  OFL-1.1 when any shape comes from an OFL font (Noto, or Unifont under its
+  OFL option), GPL-3.0-or-later with the font exception when a GPL-only font
+  (GNU FreeFont) is used, Apache-2.0 only for hand-drawn or permissive
+  shapes. It refuses mixes with no settled answer (OFL-only with GPL-only;
+  GPL-only with Bitstream Vera/DejaVu) and fonts whose licence it cannot
+  read. Every export ships `LICENSES/` with the full texts and the ingredient
+  fonts' copyright lines in `NOTICE.txt`. GPL-only FreeFont is now searched
+  last, so the demo's house font is **OFL-1.1** (DejaVu + Unifont); the code
+  stays Apache-2.0. Before this, the demo font said "Apache-2.0" while it held
+  a modified FreeSerif shape, which was wrong.
+- **Ember Heart now looks pixel-style** in the demo: with FreeSerif moved
+  last, its fire comes from Unifont. Installing Noto Emoji (OFL-1.1) gives
+  smooth outlines under the same OFL terms.
 - **Stage B on a house surface.** The surface check runs in EmoNexus's own
   browser surface, not inside EstoIgnisForge (private, not in this repo).
 - **Swirl art quality depends on the outline fonts installed.** Where only
