@@ -22,6 +22,15 @@ def font_css(font_url, woff2_url=None, family="EmoNexus House Font") -> str:
             f'.emonexus {{ font-family: "{family}", system-ui, sans-serif; }}\n')
 
 
+def _script_json(data) -> str:
+    """JSON that is safe to place inside a <script> element: `<`, `>` and `&`
+    are written as \\u escapes, so no value (a name, meaning or label) can
+    close the script tag or open an HTML comment. The parsed value is unchanged."""
+    return (json.dumps(data, ensure_ascii=False)
+            .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+            .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
+
+
 def surface_html(registry: dict, image_dir="images", font_css_href="emonexus.css", js_src="emoglyph.js",
                  emblem_href=None, claim_scope="", credit_lines=()) -> str:
     """A house surface: the registry shown through the display rule, with labels
@@ -68,7 +77,7 @@ footer{{padding:8px 32px 32px;max-width:1100px;font-size:12px;color:var(--muted)
 <footer><p>{html.escape(claim_scope)}</p><ul>{''.join(f'<li>{html.escape(l)}</li>' for l in credit_lines)}</ul></footer>
 <script src="{js_src}"></script>
 <script>
-const DATA = {json.dumps(data, ensure_ascii=False)};
+const DATA = {_script_json(data)};
 const grid = document.getElementById('grid'), lang = document.getElementById('lang');
 const field = document.getElementById('field'), labeled = document.getElementById('labeled');
 function label(e, l) {{ return e.labels[l] || e.labels.en || Object.values(e.labels)[0] || {{name: e.address, meaning: ''}}; }}
@@ -77,10 +86,10 @@ function draw() {{
   const l = lang.value; grid.innerHTML = '';
   for (const e of DATA.entries) {{
     const lb = label(e, l), card = document.createElement('div'); card.className = 'card';
-    card.innerHTML = `<emo-glyph address="${{e.address}}" ${{e.image ? `src="${{e.image}}"` : ''}} label="${{esc(lb.name)}}"></emo-glyph>
+    card.innerHTML = `<emo-glyph address="${{esc(e.address)}}" ${{e.image ? `src="${{esc(e.image)}}"` : ''}} label="${{esc(lb.name)}}"></emo-glyph>
       <div class="name">${{esc(lb.name)}}</div><div class="meaning">${{esc(lb.meaning)}}</div>
-      <div class="meta">${{e.address}} · ${{e.recipe.map(i => esc(i.char) + ' ' + i.code_point).join(' + ')}}</div>
-      <div class="meta"><span class="chip">rung ${{e.rung}}</span> <span class="chip">${{esc(e.status)}}</span></div>`;
+      <div class="meta">${{esc(e.address)}} · ${{e.recipe.map(i => esc(i.char) + ' ' + esc(i.code_point)).join(' + ')}}</div>
+      <div class="meta"><span class="chip">rung ${{esc(e.rung)}}</span> <span class="chip">${{esc(e.status)}}</span></div>`;
     card.onclick = () => {{ field.setRangeText(e.char, field.selectionStart, field.selectionEnd, 'end'); field.focus(); relabel(); }};
     grid.appendChild(card);
   }}

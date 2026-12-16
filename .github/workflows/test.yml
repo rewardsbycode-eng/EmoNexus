@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   pull_request:
+# The job only reads the code; keep its token read-only.
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -15,8 +18,9 @@ jobs:
           TOKEN: ${{ github.token }}
         run: |
           git init --object-format=sha256 .
-          git remote add origin "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}"
-          git fetch --depth=1 origin "${{ github.ref }}"
+          # Fetch by URL so the token is not saved in .git/config, where the
+          # later install steps could read it.
+          git fetch --depth=1 "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" "${{ github.ref }}"
           git checkout --detach FETCH_HEAD
           git log -1 --format='checked out %H'
       - uses: actions/setup-python@v5
