@@ -6,7 +6,7 @@
   .row { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
   .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
   button.glyph { border: 1px solid #e3e3e8; border-radius: 8px; background: #fff; padding: 6px; cursor: pointer; }
-  button.glyph svg { width: 64px; height: 64px; display: block; margin: 0 auto; }
+  button.glyph img { width: 64px; height: 64px; display: block; margin: 0 auto; }
   .muted { color: #5d5d66; }
 </style>
 <div class="mark">A product of MathSphere Nexus</div>
@@ -26,7 +26,17 @@ function draw() {
   for (const g of data.emoglyphs) {
     const b = document.createElement("button");
     b.className = "glyph";
-    b.innerHTML = g.svg + "<div>" + label(g, l).replace(/</g, "&lt;") + "</div><div class='muted'>" + g.address + "</div>";
+    // The SVG is shown through an <img>, which never runs scripts or event
+    // handlers inside the SVG; label and address go in as plain text.
+    const img = document.createElement("img");
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(g.svg);
+    img.alt = label(g, l);
+    const name = document.createElement("div");
+    name.textContent = label(g, l);
+    const addr = document.createElement("div");
+    addr.className = "muted";
+    addr.textContent = g.address;
+    b.append(img, name, addr);
     b.onclick = () => parent.postMessage({ pluginMessage: {
       type: "place", size: +$("size").value || 256, registry: data.home_registry,
       glyph: { svg: g.svg, address: g.address, label: label(g, l), artwork_sha256: g.artwork_sha256 } } }, "*");
@@ -41,7 +51,7 @@ $("file").onchange = async (ev) => {
     if (data.emonexus_design !== 1) throw new Error("not an EmoNexus design file");
   } catch (e) { $("reg").textContent = "Refused: " + e.message; return; }
   const langs = [...new Set(data.emoglyphs.flatMap((g) => Object.keys(g.labels)))].sort();
-  $("lang").innerHTML = langs.map((l) => "<option>" + l + "</option>").join("");
+  $("lang").replaceChildren(...langs.map((l) => { const o = document.createElement("option"); o.textContent = l; return o; }));
   $("reg").textContent = "Registry " + data.home_registry.name + " · " + data.home_registry.identity.slice(0, 12) + "…";
   draw();
 };

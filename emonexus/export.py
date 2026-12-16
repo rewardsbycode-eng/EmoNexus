@@ -11,6 +11,7 @@ A `.zip` of the bundle is deterministic: fixed timestamps, sorted names.
 import json
 import os
 import shutil
+import tempfile
 import zipfile
 
 from . import __version__
@@ -26,18 +27,63 @@ def export_bundle(project, out_dir, make_zip=False):
     """Build the bundle in a side folder, then move it into place, so a
     failed export never leaves a half-written folder behind."""
     final = out_dir.rstrip("/\\") or out_dir
-    if os.path.exists(final) and os.listdir(final) and not os.path.exists(os.path.join(final, "manifest.json")):
+    here = os.path.abspath(os.getcwd())
+    if here == os.path.abspath(final) or here.startswith(os.path.join(os.path.abspath(final), "")):
+        raise Refusal("EXPORT_DIR_IS_CURRENT", final)
+    if os.path.exists(final) and os.listdir(final) and not _is_earlier_export(final):
         raise Refusal("EXPORT_DIR_NOT_EMPTY", f"{final}; choose an empty folder")
-    work = final + ".partial"
-    shutil.rmtree(work, ignore_errors=True)
+    # A fresh side folder with a unique name, so a folder the user already
+    # has (say "out.partial") is never deleted.
+    parent = os.path.dirname(os.path.abspath(final))
+    os.makedirs(parent, exist_ok=True)
+    work = tempfile.mkdtemp(prefix=os.path.basename(os.path.abspath(final)) + ".partial-", dir=parent)
+    os.chmod(work, 0o755)
     try:
         mh, zpath = _export(project, work, make_zip, zip_path=final + ".zip")
     except BaseException:
         shutil.rmtree(work, ignore_errors=True)
         raise
-    shutil.rmtree(final, ignore_errors=True)
-    os.replace(work, final)
+    # Swap the new bundle in, then remove the earlier one; if the swap fails,
+    # the earlier export is put back rather than lost.
+    old = None
+    if os.path.exists(final):
+        old = tempfile.mkdtemp(prefix=os.path.basename(os.path.abspath(final)) + ".old-", dir=parent)
+        os.rmdir(old)
+        os.replace(final, old)
+    try:
+        os.replace(work, final)
+    except BaseException:
+        if old:
+            os.replace(old, final)
+        shutil.rmtree(work, ignore_errors=True)
+        raise
+    if old:
+        shutil.rmtree(old, ignore_errors=True)
     return final, mh, zpath
+
+
+def _is_earlier_export(folder):
+    """True only when `folder` holds an earlier EmoNexus export and nothing
+    else: its manifest.json is ours (export version and house mark) and every
+    file in the folder is one that manifest lists. Any other file, such as a
+    web app's own manifest.json or the project's .emonexus folder, means the
+    folder is not ours to replace."""
+    try:
+        with open(os.path.join(folder, "manifest.json"), encoding="utf-8") as f:
+            m = json.load(f)
+    except (OSError, ValueError):
+        return False
+    if not (isinstance(m, dict) and m.get("emonexus_export") == 1 and m.get("mark") == ACTIVATION_MARK
+            and isinstance(m.get("files"), dict)):
+        return False
+    listed = set(m["files"]) | {"manifest.json"}
+    for dp, dns, fns in os.walk(folder, followlinks=False):
+        if any(os.path.islink(os.path.join(dp, d)) for d in dns):
+            return False
+        for fn in fns:
+            if os.path.relpath(os.path.join(dp, fn), folder).replace(os.sep, "/") not in listed:
+                return False
+    return True
 
 
 def _export(project, out_dir, make_zip, zip_path):
