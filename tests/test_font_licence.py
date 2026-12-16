@@ -93,3 +93,36 @@ def test_verify_refuses_a_mislabelled_font(built):
     assert r.value.code == "FONT_LICENCE_CONFLICT"
     fusion.build(built)
     verify.verify_local(built, grade=False)
+
+
+@needs_fonts
+def test_house_that_chose_gpl_draws_only_gpl_compatible_shapes(tmp_path):
+    from emonexus.project import Project
+    from .conftest import declare
+    h = Project.init(tmp_path / "gpl", "GPL House", confirmed_by="AVS", nonce="11" * 16,
+                     font_license="GPL-3.0-or-later")
+    declare(h, ["🔥", "❤"], "Ember Heart", "passion that keeps the forge lit")
+    fusion.draw(h, "U+E001")
+    for s in h.get("U+E001")["artwork"]["sources"]:
+        assert s["license"] in fl.ALLOWED[fl.GPL3], s
+    fusion.build(h)
+    assert fl.house_font_terms(h)["license"] == fl.GPL3
+    name = TTFont(os.path.join(h.dir, h.reg["house_font"]["file"]))["name"]
+    assert name.getDebugName(13).startswith(f"This font is licensed under {fl.GPL3}.")
+
+
+def test_chosen_licence_refuses_shapes_that_do_not_allow_it():
+    p = _proj(("DejaVu Sans", fl.VERA))
+    p.reg = {"house_font_license_target": fl.GPL3}
+    with pytest.raises(Refusal) as r:
+        fl.house_font_terms(p)
+    assert r.value.code == "FONT_LICENCE_CONFLICT"
+    p.entries = []
+    assert fl.house_font_terms(p)["license"] == fl.GPL3
+
+
+def test_unknown_licence_choice_refused(tmp_path):
+    from emonexus.project import Project
+    with pytest.raises(Refusal) as r:
+        Project.init(tmp_path / "x", "X House", confirmed_by="AVS", font_license="WTFPL")
+    assert r.value.code == "BAD_FONT_LICENCE"

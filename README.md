@@ -162,13 +162,16 @@ note) · 9 on `publish`, which needs rung 7 and a person's name.
   shapes. It refuses mixes with no settled answer (OFL-only with GPL-only;
   GPL-only with Bitstream Vera/DejaVu) and fonts whose licence it cannot
   read. Every export ships `LICENSES/` with the full texts and the ingredient
-  fonts' copyright lines in `NOTICE.txt`. GPL-only FreeFont is now searched
-  last, so the demo's house font is **OFL-1.1** (DejaVu + Unifont); the code
-  stays Apache-2.0. Before this, the demo font said "Apache-2.0" while it held
-  a modified FreeSerif shape, which was wrong.
-- **Ember Heart now looks pixel-style** in the demo: with FreeSerif moved
-  last, its fire comes from Unifont. Installing Noto Emoji (OFL-1.1) gives
-  smooth outlines under the same OFL terms.
+  fonts' copyright lines in `NOTICE.txt`. A house can choose its font's
+  licence with `emonexus init --font-licence OFL-1.1|GPL-3.0-or-later|Apache-2.0`;
+  drawing then uses only fonts that allow it. Before this, the demo font said
+  "Apache-2.0" while it held a modified FreeSerif shape, which was wrong.
+- **The demo's house font is GPL-3.0-or-later with the font exception**
+  (the owner's choice, 2026-12-16): its shapes come from GNU FreeFont
+  (FreeSerif) and Unifont under its GPL option, with no DejaVu shapes. The
+  font exception is extended, so documents and pages that embed the font are
+  not made GPL by it. The UFO source in every export is the font's
+  corresponding source. EmoNexus's code stays Apache-2.0.
 - **Stage B on a house surface.** The surface check runs in EmoNexus's own
   browser surface, not inside EstoIgnisForge (private, not in this repo).
 - **Swirl art quality depends on the outline fonts installed.** Where only

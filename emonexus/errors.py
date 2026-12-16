@@ -27,6 +27,7 @@ class Refusal(Exception):
         "HASH_MISMATCH": "a file's hash does not match the registry",
         "RECIPE_MISMATCH": "a recipe entry does not match the Unicode database",
         "CHAIN_BROKEN": "the receipt book's hash chain is broken",
+        "BAD_FONT_LICENCE": "unknown house font licence",
         "FONT_LICENCE_UNKNOWN": "an ingredient font's licence could not be read, so the house font's terms cannot be settled",
         "FONT_LICENCE_CONFLICT": "the ingredient fonts' licences cannot all be met by one house font",
         "FONT_MISMATCH": "the house font does not carry the glyph the registry says",

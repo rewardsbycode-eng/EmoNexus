@@ -45,12 +45,25 @@ KNOWN_FAMILIES = [
     ("Noto", OFL),
 ]
 
+# A house may choose the licence its font ships under (`emonexus init
+# --font-licence`). Drawing then takes ingredients only from fonts whose
+# licence lets a modified copy ship under that choice.
+TARGETS = {"auto": None, "OFL-1.1": OFL, "GPL-3.0-or-later": GPL3, "Apache-2.0": APACHE}
+ALLOWED = {
+    OFL: {OFL, UNIFONT, VERA, APACHE},
+    GPL3: {GPL3, "GPL-3.0-or-later", "GPL-2.0-or-later", "GPL-2.0-or-later WITH Font-exception-2.0", UNIFONT},
+    APACHE: {APACHE, VERA},
+}
+
 LICENCE_TEXTS = {   # SPDX id -> files in emonexus/licences/
     OFL: ["OFL-1.1.txt"],
     GPL3: ["GPL-3.0.txt", "Font-exception-2.0.txt"],
     "GPL-2.0-or-later WITH Font-exception-2.0": ["GPL-2.0.txt", "Font-exception-2.0.txt"],
     VERA: ["Bitstream-Vera.txt", "Arev.txt", "DejaVu-changes.txt"],
 }
+
+VERA_NOTE = ("Shapes from Bitstream Vera / DejaVu: the Bitstream Vera and Arev notices travel with the font, "
+             "its name must not contain Bitstream, Vera, Arev or Tavmjong Bah, and it may not be sold by itself.")
 
 # Words a font holding Vera/Arev-derived outlines may not carry in its name.
 VERA_RESERVED = ["Bitstream", "Vera", "Arev", "Tavmjong Bah"]
@@ -101,6 +114,27 @@ def source_licence(src: dict) -> str:
     return src.get("license") or by_family(src.get("font", ""))
 
 
+def target_of(project):
+    reg = getattr(project, "reg", None) or {}
+    return reg.get("house_font_license_target")
+
+
+def filter_sources(paths, target):
+    """Keep only outline fonts whose licence fits the house's chosen font
+    licence. Unifont (pixel-style outlines) goes last."""
+    if not target:
+        return list(paths)
+    keep = []
+    for p in paths:
+        try:
+            lic = classify_font(p)["license"]
+        except Exception:
+            continue
+        if lic in ALLOWED[target]:
+            keep.append((lic == UNIFONT, p))
+    return [p for _, p in sorted(keep, key=lambda t: t[0])]
+
+
 def _is_gpl(lic):
     return lic.startswith("GPL-")
 
@@ -126,6 +160,25 @@ def house_font_terms(project) -> dict:
         raise Refusal("FONT_LICENCE_UNKNOWN",
                       f"no licence could be read for {', '.join(sorted(used[UNKNOWN]))}; "
                       "draw those ingredients from a font whose licence is known")
+    target = target_of(project)
+    if target:
+        bad = sorted(f for l in lics - ALLOWED[target] for f in used[l])
+        if bad:
+            raise Refusal("FONT_LICENCE_CONFLICT",
+                          f"this house ships its font under {target}, but shapes from {', '.join(bad)} "
+                          "do not allow that; redraw those emoglyphs")
+        notes = []
+        if target == GPL3 and UNIFONT in lics:
+            notes.append("Unifont shapes taken under its GPL-2.0-or-later option, carried as GPL-3.0-or-later.")
+        if target == OFL and UNIFONT in lics:
+            notes.append("Unifont shapes taken under its OFL-1.1 option.")
+        if VERA in lics:
+            notes.append(VERA_NOTE)
+        notes.append(f"The house chose {target} for its font and UFO source. EmoNexus's own code stays "
+                     f"{HOUSE_DEFAULT}; documents and pages that only use the font are not covered by the font's "
+                     "licence." + (" The font exception is extended to this font." if target == GPL3 else ""))
+        return {"license": target, "sources": {l: sorted(f) for l, f in sorted(used.items())},
+                "copyrights": copyrights, "notes": notes}
     gpl_only = {l for l in lics if _is_gpl(l)}
     ofl_only = {l for l in lics if l == OFL}
     if gpl_only and ofl_only:
@@ -148,8 +201,7 @@ def house_font_terms(project) -> dict:
     else:
         house = HOUSE_DEFAULT
     if VERA in lics:
-        notes.append("Shapes from Bitstream Vera / DejaVu: the Bitstream Vera and Arev notices travel with the font, "
-                     "its name must not contain Bitstream, Vera, Arev or Tavmjong Bah, and it may not be sold by itself.")
+        notes.append(VERA_NOTE)
     if house != HOUSE_DEFAULT:
         notes.append(f"The house font and its UFO source are released under {house} because they hold modified "
                      f"outlines from those fonts. EmoNexus's own code stays {HOUSE_DEFAULT}; documents and pages "

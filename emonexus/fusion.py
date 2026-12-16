@@ -91,7 +91,9 @@ def draw(project, key, source_fonts=None, artwork_file=None):
         master = art.read_master(artwork_file)
         how = {"method": "hand-drawn", "source_file": os.path.basename(artwork_file)}
     else:
-        master, prov = art.fuse_artwork(entry["recipe"], art.outline_sources(source_fonts))
+        from .fontlicence import filter_sources, target_of
+        master, prov = art.fuse_artwork(entry["recipe"],
+                                        filter_sources(art.outline_sources(source_fonts), target_of(project)))
         how = {"method": art.METHOD, "sources": prov,
                "parameters": {"stream_box": art.STREAM_BOX, "stream_offset": art.STREAM_OFFSET,
                               "swirl_radius": art.SWIRL_RADIUS, "swirl_strength": art.SWIRL_STRENGTH,

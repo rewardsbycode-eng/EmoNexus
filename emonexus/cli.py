@@ -16,7 +16,7 @@ def _p(args):
 
 def cmd_init(a):
     from .house import activation_text, find_emblems
-    p = Project.init(a.dir, a.name, confirmed_by=a.confirmed_by)
+    p = Project.init(a.dir, a.name, confirmed_by=a.confirmed_by, font_license=a.font_licence)
     os.makedirs(p.emblem_dir, exist_ok=True)
     print(activation_text(find_emblems(p.emblem_dir)))
     print(f"Registry created: {p.reg['name']} (spelling confirmed by {p.reg['name_confirmed_by']})"
@@ -226,6 +226,9 @@ def main(argv=None):
     s.add_argument("--name", required=True)
     s.add_argument("--confirmed-by", required=True,
                    help="who confirmed the exact spelling of the name (House Naming Law, section 3)")
+    s.add_argument("--font-licence", default="auto", choices=["auto", "OFL-1.1", "GPL-3.0-or-later", "Apache-2.0"],
+                   help="licence the house font ships under; drawing then uses only fonts that allow it "
+                        "(default auto: worked out from the fonts used)")
     s.set_defaults(fn=cmd_init)
 
     def recipe_args(s):

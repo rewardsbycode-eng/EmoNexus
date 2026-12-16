@@ -3,18 +3,17 @@
     "claim_scope": "\"A product of MathSphere Nexus\" claims the product: the house engineered it, created it, and stands behind it. It does not claim authorship of the open-source parts inside it, which keep their own authorship.",
     "house_font_license": {
       "copyrights": [
-        "Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.\nCopyright (c) 2006 by Tavmjong Bah. All Rights Reserved.\nDejaVu changes are in public domain",
+        "Copyright 2002, 2003, 2005, 2008, 2009, 2010, 2012, 2020 GNU Freefont contributors.",
         "Copyright © 1998-2023 Roman Czyborra, Paul Hardy, Qianqian Fang, Andrew Miller, Johnnie Weaver, David Corbett, Nils Moskopp, Rebecca Bettencourt, Minseo Lee, Ho-Seok Ee, et al."
       ],
-      "license": "OFL-1.1",
+      "license": "GPL-3.0-or-later WITH Font-exception-2.0",
       "notes": [
-        "Unifont shapes taken under its OFL-1.1 option.",
-        "Shapes from Bitstream Vera / DejaVu: the Bitstream Vera and Arev notices travel with the font, its name must not contain Bitstream, Vera, Arev or Tavmjong Bah, and it may not be sold by itself.",
-        "The house font and its UFO source are released under OFL-1.1 because they hold modified outlines from those fonts. EmoNexus's own code stays Apache-2.0; documents and pages that only use the font are not covered by the font's licence."
+        "Unifont shapes taken under its GPL-2.0-or-later option, carried as GPL-3.0-or-later.",
+        "The house chose GPL-3.0-or-later WITH Font-exception-2.0 for its font and UFO source. EmoNexus's own code stays Apache-2.0; documents and pages that only use the font are not covered by the font's licence. The font exception is extended to this font."
       ],
       "sources": {
-        "Bitstream-Vera": [
-          "DejaVu Sans"
+        "GPL-3.0-or-later WITH Font-exception-2.0": [
+          "FreeSerif"
         ],
         "OFL-1.1 OR GPL-2.0-or-later WITH Font-exception-2.0": [
           "Unifont Upper"
@@ -23,12 +22,13 @@
     },
     "ingredient_outline_fonts": [
       {
-        "file": "DejaVuSans.ttf",
-        "font": "DejaVu Sans",
-        "license": "Bitstream-Vera",
+        "file": "FreeSerif.ttf",
+        "font": "FreeSerif",
+        "license": "GPL-3.0-or-later WITH Font-exception-2.0",
         "note": "outline shapes keep their font's own authorship and license",
-        "sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+        "sha256": "c57bf5de095af4e070c2acb5bce634316409ed4203b5098f4fdadb691dc7b3d2",
         "used_for": [
+          "U+1F525 in U+E002",
           "U+2699 in U+E001",
           "U+2764 in U+E002"
         ]
@@ -40,7 +40,6 @@
         "note": "outline shapes keep their font's own authorship and license",
         "sha256": "f9a49517cb5a06e02692b403bc21f96ea767128db52f089d31261a8968d3ace8",
         "used_for": [
-          "U+1F525 in U+E002",
           "U+1FA9B in U+E001"
         ]
       }
@@ -91,50 +90,48 @@
   "emonexus_export": 1,
   "files": {
     "LICENSES/Apache-2.0.txt": "105dcbfb7d7070be8bc19b9678835bcb480215325a444554101ef7cd1092ee52",
-    "LICENSES/Arev.txt": "ff385c273276bddba776dd4b5cb7c2d4ab8c0329580b9a0264b29402912f8fd9",
-    "LICENSES/Bitstream-Vera.txt": "da8e7278deea5296b56374fd048f8bc975be069a526d0119c9d32aa555558b4c",
-    "LICENSES/DejaVu-changes.txt": "c9746e1cb8acc1aa715d2186f16268340a20d02633ae71973184cf7984f72102",
     "LICENSES/Font-exception-2.0.txt": "000c7fc2d306b8f74db81d1b44ce9a96da4c1674185714cbe4e9d6b82db45aa7",
     "LICENSES/GPL-2.0.txt": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+    "LICENSES/GPL-3.0.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
     "LICENSES/OFL-1.1.txt": "8eea8287e5876b539670cadb82e99f9a7afddec6f6730811be1daf25d2e9bcfd",
-    "NOTICE.txt": "3f90a06e79eb792fc2bc9f27d4c5aaa7a1940f063edf65226e4c1a32836bd90f",
-    "design-tools/emoglyphs.json": "c42cb1849b06e2c55c82cef83440194f7d0b1b36261ec012ebbb8df8c8c60467",
+    "NOTICE.txt": "aaf8d11c3a69e9118d33408d0c4dcada98ec90c1fd3579a115410a7ad6d8ef20",
+    "design-tools/emoglyphs.json": "35fb664b372f819ff1e2746961aa3755e7890cd13e200ba2a05d27b0cf227db5",
     "emoglyph.js": "6d5c146506968cb01f7b6be85a4cef2d57a0fa14efe917c98d9ddf1b4b1fd5ad",
     "emonexus.css": "b96eca9ea17c5f77d61bc73a3690a032815f59b29624070da01080b8c54cd5b4",
-    "font-editors/EmoNexusHouseFont.ufo/fontinfo.plist": "d17e7e5df08008068c62130541533b39c893dccd7a522dd1f2c8c6ad4dbb2946",
+    "font-editors/EmoNexusHouseFont.ufo/fontinfo.plist": "ce77f402c2fe4fbb6521b694bf37c70f39cde3e2fbc9becc3f8f6008c201ed7c",
     "font-editors/EmoNexusHouseFont.ufo/glyphs/contents.plist": "069d1c9da790eec46372ef18a2c23d3416a5a01d22501168fd5f29f050ba9a9f",
-    "font-editors/EmoNexusHouseFont.ufo/glyphs/emoglyph0001.glif": "15feddb516b2776f2b0e17274813205da7623d7e74838e5bbcd57c455934b0f7",
-    "font-editors/EmoNexusHouseFont.ufo/glyphs/emoglyph0002.glif": "411eed4ed317d1e6bcc4cb16a76418aa3eec6a3483dbcdb75bbd1b890bdf88eb",
+    "font-editors/EmoNexusHouseFont.ufo/glyphs/emoglyph0001.glif": "d4f951d3c34af77b23d1c6e3d9cafd530041508f72efba28d379c0e17d27f406",
+    "font-editors/EmoNexusHouseFont.ufo/glyphs/emoglyph0002.glif": "7765885d879cde2c007ce42b45465bbc90608a0f4ca38dd9d3e8e4103bd75dd6",
     "font-editors/EmoNexusHouseFont.ufo/layercontents.plist": "a13ddf884de30309bc36869760d222267e2adbc05f5e04e482c013b1ff5ece86",
-    "font-editors/EmoNexusHouseFont.ufo/lib.plist": "cb8af98888d42549486a2b0446e29ed62c9fe92ac28eeb2245d88631b0c1e720",
+    "font-editors/EmoNexusHouseFont.ufo/lib.plist": "bc569884a150c7b18e1d1b8dbed977822e803a0dfbb9de326bdc61b9cc85008b",
     "font-editors/EmoNexusHouseFont.ufo/metainfo.plist": "b6aa7bbbf391fb84be27fb95ce735b293b9738b0213c6bcc634edde9490b979b",
-    "fonts/emonexus-house-font.ttf": "b5cfc4c168e24fae89b85f9be10556c5d27fabe48e929edc1f84f8ee6119002d",
-    "fonts/emonexus-house-font.woff2": "de45f78595a63a9c84f3e54e341eb22f4696b7e4b21bc4423648fd9f07a451d7",
-    "images/emoglyph0001/emoglyph0001-128.png": "afc705206a4ea713396edfff339a9ad1361c497aa1603949ed0bbe450008dc3e",
-    "images/emoglyph0001/emoglyph0001-16.png": "82aacc5d9e962324dacb0025848bd4112f08b5434ea8cd08c6806f154a1c8597",
-    "images/emoglyph0001/emoglyph0001-256.png": "6527c4e4af910ad374b6f9cb18450eed767a74125ad0b6253b98bf276b539fd4",
-    "images/emoglyph0001/emoglyph0001-32.png": "b1a44fcca427910bed6b28819847f26dc226fa1e115e9771fc60f439db5b5b6f",
-    "images/emoglyph0001/emoglyph0001-512.png": "419a5a5e79017acd325146a6f0b1b9b7db6d27321bd4052cdbcf25b565d3e305",
-    "images/emoglyph0001/emoglyph0001-64.png": "f0314cdd42756f36198cddbff8280bb84ddb776d12e9670f59c93d110b9abf83",
-    "images/emoglyph0001/emoglyph0001.svg": "0ff5f4f2cdd45e7bc9afe6d848a5edb84b735dfff54de954de40872809ce5ec4",
-    "images/emoglyph0002/emoglyph0002-128.png": "87b465d4f92a44959704648cfd10e828361960f51ac7a2ae0b76a7424d566156",
-    "images/emoglyph0002/emoglyph0002-16.png": "e5bf9479d22d8005fe859907a164f2ec8d78289b102a93e6afa87cab892ecbba",
-    "images/emoglyph0002/emoglyph0002-256.png": "048429a9bf36c6aebaf4b45e8a073ea666fa095643dabea9e6723383bd42d1e7",
-    "images/emoglyph0002/emoglyph0002-32.png": "4a885b9201b2a9ba9e88a7cc513d4e3e5e53e0d98d81024772b0eeae08677e55",
-    "images/emoglyph0002/emoglyph0002-512.png": "0e41846d4a89bfe2cf36b1ddfe6099a2078a11d38d8c1af1adcd5f86923a9688",
-    "images/emoglyph0002/emoglyph0002-64.png": "92664fde9053a31d345f971d6f2396eec1953bb51f4b0cf100b6e250c0d56ac5",
-    "images/emoglyph0002/emoglyph0002.svg": "12091249e375bc7a648e7d0d58cbf7e7e23924ce6610acef36ac1a5deab42079",
-    "index.html": "15fcb8eea8d5e6c727b89ffaa1252bbd0a07fcbb8b646ec92815fb9c93f9991f",
-    "receipts.jsonl": "93c204e68dbbc14d8b528e85bc0c478b715fd752fa25008bdcee633064745ed3",
-    "registry.json": "48111d22f5bec7d4fe0761f7379cfb3ea05388027fc77a956b2ea87cb2618e40"
+    "fonts/emonexus-house-font.ttf": "746e104b6dd3c87e60deee03ac51fadd0d0eb2ac19b78fe0972f4fc1f8f114ae",
+    "fonts/emonexus-house-font.woff2": "deea50f514a211a0a738191883118649da05c92da6d06fac747f98ef029721d8",
+    "images/emoglyph0001/emoglyph0001-128.png": "17d27d30691447e7a18f2feb08021b0dd15fe79557ff4642601949f6c901e0b7",
+    "images/emoglyph0001/emoglyph0001-16.png": "bb7cef5977f441dba00cc32000893c2671d7248ae9d8da1e8089dd9f9bee1c1f",
+    "images/emoglyph0001/emoglyph0001-256.png": "6b529216f0ba9c7297db539b7c740b90578d0bc70a4814500b89dbc90f42ee5c",
+    "images/emoglyph0001/emoglyph0001-32.png": "c584d5b3565555b47f6fd35f796198d8b9b535a8257dc6032cad6317fbf06117",
+    "images/emoglyph0001/emoglyph0001-512.png": "24493e7d61d827fbf2aef763b485aa64376bb2089f0ceccef0f630857753183e",
+    "images/emoglyph0001/emoglyph0001-64.png": "e203a6339ffa5cb2bb8b758e2d3eae86012e92b70d07119c6507d955c35a80e5",
+    "images/emoglyph0001/emoglyph0001.svg": "7a6d4c11ac2dfd1a1ebc9b6decfcc310e3135e77e370bc3824a17876dfb76583",
+    "images/emoglyph0002/emoglyph0002-128.png": "efe584c600931a37a28c97e3fdbeb48dea4020ba7de943e978e13e170b6e40c8",
+    "images/emoglyph0002/emoglyph0002-16.png": "ece76909bb9a4b634383874e62a6dae6bb8efb586d09caf8f994862d5a367f2d",
+    "images/emoglyph0002/emoglyph0002-256.png": "89277effee38fed7c3641deebb80509b2b8637085e607947a59305b5222311c4",
+    "images/emoglyph0002/emoglyph0002-32.png": "8c3b6ddd4b3ce25b0f4fdf3bf511eafc477fc83ca3e4cc42bc4165bfa35f1ac6",
+    "images/emoglyph0002/emoglyph0002-512.png": "223de22c97a44e1277429faefe08cd5071a54387cf9a4af6331957e40c7dedad",
+    "images/emoglyph0002/emoglyph0002-64.png": "24a4f0a142d674ec33c6704198c689a50effd6d94eee2a0d9a9526448c3ba202",
+    "images/emoglyph0002/emoglyph0002.svg": "12f40c4c34bca70c3fcb29d870d78c5577c9dd15a6cf01c6ccea543f97216007",
+    "index.html": "f43015953bf52c715f01db86136763d8c4cdb65a5258f74cf53ceafab115f6d6",
+    "receipts.jsonl": "9d706d881f00d5cec0753812b627c129326095cc43865614e263073b7cf4433c",
+    "registry.json": "1a75f244632f54239301e7b43b95ea0ea996651323deacc04aecba78d2082fef"
   },
   "home_registry": {
-    "identity": "6f4c858f776e824514a02738e338200eaf06cafe59711fbec5b6b4cffe951dd9",
+    "identity": "a24c6c874aef0e81a090eb64a9025e50054360cea983ff1708f946e9fae84a92",
     "name": "Demo House"
   },
   "license": {
     "code_and_tool": "Apache-2.0",
-    "house_font_and_ufo": "OFL-1.1"
+    "house_font_and_ufo": "GPL-3.0-or-later WITH Font-exception-2.0"
   },
   "made_with": "EmoNexus 0.2.0",
   "mark": "A product of MathSphere Nexus"
