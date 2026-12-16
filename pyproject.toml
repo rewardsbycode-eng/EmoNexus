@@ -27,4 +27,4 @@ emonexus = "emonexus.cli:main"
 include = ["emonexus*"]
 
 [tool.setuptools.package-data]
-emonexus = ["web/*"]
+emonexus = ["web/*", "licences/*"]

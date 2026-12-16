@@ -1,0 +1,3 @@
+DejaVu changes are in public domain.
+Fonts are (c) Bitstream; glyphs imported from Arev fonts are (c) Tavmjong Bah.
+See Bitstream-Vera.txt and Arev.txt.

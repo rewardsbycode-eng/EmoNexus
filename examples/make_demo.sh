@@ -8,7 +8,9 @@ set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
 WORK=$(mktemp -d)
 cd "$WORK"
-emonexus init --name "Demo House" --confirmed-by "$CONFIRMED_BY"
+# The owner chose GPL-3.0-or-later (with the font exception) for the demo's
+# house font on 2026-12-16, so its shapes come from GNU FreeFont and Unifont.
+emonexus init --name "Demo House" --confirmed-by "$CONFIRMED_BY" --font-licence GPL-3.0-or-later
 emonexus fuse ⚙ U+1FA9B --name "Settings Mark" \
   --meaning "the house configuration mark — gear and screwdriver, fused" --confirmed-by "$CONFIRMED_BY"
 emonexus fuse 🔥 ❤ --name "Ember Heart" --meaning "passion that keeps the forge lit" --confirmed-by "$CONFIRMED_BY"

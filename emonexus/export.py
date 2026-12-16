@@ -124,6 +124,11 @@ def _export(project, out_dir, make_zip, zip_path):
         os.makedirs(os.path.join(out_dir, "emblem"), exist_ok=True)
         shutil.copyfile(src, os.path.join(out_dir, "emblem", EMBLEM_FILES[reg]))
     cr = credits(project)
+    from .fontlicence import licence_files
+    os.makedirs(os.path.join(out_dir, "LICENSES"), exist_ok=True)
+    for src in [os.path.join(os.path.dirname(__file__), "licences", "Apache-2.0.txt")] + licence_files(
+            cr["house_font_license"]):
+        shutil.copyfile(src, os.path.join(out_dir, "LICENSES", os.path.basename(src)))
     with open(os.path.join(out_dir, "NOTICE.txt"), "w", encoding="utf-8") as f:
         f.write(notice_text(project))
     credit_lines = [f"{p['name']} — {p['authors']} ({p['license']})" for p in cr["open_source_parts"]]
@@ -144,7 +149,7 @@ def _export(project, out_dir, make_zip, zip_path):
         "emonexus_export": 1,
         "made_with": f"EmoNexus {__version__}",
         "home_registry": {"name": project.reg.get("name"), "identity": project.reg["identity"]},
-        "license": "Apache-2.0",
+        "license": {"code_and_tool": "Apache-2.0", "house_font_and_ufo": cr["house_font_license"]["license"]},
         "mark": ACTIVATION_MARK,
         "emblem": sorted(emblems) or "not supplied (the emblem image files are not in this registry's .emonexus/emblem/)",
         "credits": cr,

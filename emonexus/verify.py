@@ -88,6 +88,15 @@ def _verify_local(project, grade):
         if not os.path.exists(fp) or sha256_file(fp) != hf["sha256"]:
             raise Refusal("HASH_MISMATCH", f"house font {hf['file']}")
         report["checks"].append("house font: hash matches")
+        from fontTools.ttLib import TTFont
+        from .fontlicence import house_font_terms
+        terms = house_font_terms(project)
+        said = TTFont(fp, lazy=True)["name"].getDebugName(13) or ""
+        if not said.startswith(f"This font is licensed under {terms['license']}."):
+            raise Refusal("FONT_LICENCE_CONFLICT",
+                          f"the house font says {said[:80]!r}, but its ingredient fonts require {terms['license']}; "
+                          "rebuild it with `emonexus build`")
+        report["checks"].append(f"house font: licence {terms['license']} matches its ingredient fonts")
     for e in project.entries:
         lines = []
         if e.get("artwork"):

@@ -59,7 +59,7 @@ class Project:
 
     # ---- birth -------------------------------------------------------
     @classmethod
-    def init(cls, root, name, confirmed_by=None, nonce=None):
+    def init(cls, root, name, confirmed_by=None, nonce=None, font_license="auto"):
         p = cls(root)
         if os.path.exists(p.registry_path):
             raise Refusal("ALREADY_A_PROJECT", p.dir)
@@ -70,10 +70,15 @@ class Project:
         # The one deliberate unpredictable value: a birth nonce, so that two
         # downloads given the same name are still two different houses. It is
         # written into the genesis receipt, so the identity can be re-checked.
+        from .fontlicence import TARGETS
+        if font_license not in TARGETS:
+            raise Refusal("BAD_FONT_LICENCE", f"{font_license!r}; choose one of {', '.join(TARGETS)}")
+        target = TARGETS[font_license]
         nonce = nonce or os.urandom(16).hex()
         genesis = receipts.append(p.book_path, "registry_created",
                                   registry_name=name, name_confirmed_by=confirmed_by, format=FORMAT,
-                                  nonce=nonce, license=LICENSE, mark=ACTIVATION_MARK)
+                                  nonce=nonce, license=LICENSE, mark=ACTIVATION_MARK,
+                                  **({"house_font_license": target} if target else {}))
         p._reg = {
             "registry": "EmoNexus Registry (this download's own)",
             "format": FORMAT,
@@ -84,6 +89,8 @@ class Project:
             "license": LICENSE,
             "entries": [],
         }
+        if target:
+            p._reg["house_font_license_target"] = target
         p.save()
         return p
 

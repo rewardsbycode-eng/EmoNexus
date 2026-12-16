@@ -11,6 +11,7 @@ from fontTools.ttLib import TTFont
 from .artwork import ADVANCE, ASCENT, DESCENT, UPM, read_master
 from .canon import parse_cp
 from .errors import Refusal
+from .fontlicence import check_font_name, house_font_terms
 
 FIXED_TS = 3816000000          # same fixed head timestamps as prototype v0.1
 
@@ -37,6 +38,23 @@ def glyph_from_master(master):
     return pen.glyph()
 
 
+LICENCE_URLS = {"OFL-1.1": "https://openfontlicense.org",
+                "GPL-3.0-or-later WITH Font-exception-2.0": "https://www.gnu.org/licenses/gpl-3.0.html",
+                "Apache-2.0": "https://www.apache.org/licenses/LICENSE-2.0"}
+
+
+def font_copyright(terms) -> str:
+    return "; ".join(["EmoNexus house glyphs: the registry's owner"] + terms["copyrights"])
+
+
+def font_licence_description(terms) -> str:
+    """The text of name ID 13: the terms and why, so the font file says it itself."""
+    parts = [f"This font is licensed under {terms['license']}."]
+    for lic, fonts in terms["sources"].items():
+        parts.append(f"It holds modified outlines from {', '.join(fonts)} ({lic}).")
+    return " ".join(parts + terms["notes"])
+
+
 def build_house_font(project, path=None):
     path = path or project.font_path
     drawn = [e for e in project.entries if e.get("artwork")]
@@ -52,6 +70,8 @@ def build_house_font(project, path=None):
         metrics[e["glyph_name"]] = (ADVANCE, min(p[0] for c in m["contours"] for p in c))
         cmap[parse_cp(e["address"])] = e["glyph_name"]
     reg = project.reg
+    terms = house_font_terms(project)
+    check_font_name("EmoNexus House Font", terms)
     fb = FontBuilder(UPM, isTTF=True)
     fb.setupGlyphOrder(order)
     fb.setupCharacterMap(cmap)
@@ -66,7 +86,9 @@ def build_house_font(project, path=None):
         "psName": "EmoNexusHouseFont-Regular",
         "version": f"Version 0.2; {len(drawn)} emoglyphs",
         "description": f"Registry: {reg.get('name')} ({reg['identity']}). Made with EmoNexus.",
-        "licenseDescription": "Apache-2.0",
+        "copyright": font_copyright(terms),
+        "licenseDescription": font_licence_description(terms),
+        "licenseInfoURL": LICENCE_URLS.get(terms["license"], ""),
     })
     fb.setupOS2(sTypoAscender=ASCENT, sTypoDescender=DESCENT, usWinAscent=ASCENT, usWinDescent=-DESCENT)
     fb.setupPost()

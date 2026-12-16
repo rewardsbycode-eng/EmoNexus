@@ -115,17 +115,21 @@ OPEN_SOURCE_PARTS = [
 
 def credits(project):
     """Open-source parts and the outline fonts each emoglyph's shapes came from."""
+    from .fontlicence import house_font_terms, source_licence
     fonts = {}
     for e in project.entries:
         for s in (e.get("artwork") or {}).get("sources", []):
-            fonts.setdefault((s["font"], s["file"], s["font_sha256"]), []).append(f"{s['code_point']} in {e['address']}")
+            fonts.setdefault((s["font"], s["file"], s["font_sha256"], source_licence(s)), []).append(
+                f"{s['code_point']} in {e['address']}")
+    terms = house_font_terms(project)
     return {
+        "house_font_license": terms,
         "claim_scope": CLAIM_SCOPE,
         "open_source_parts": [{"name": n, "authors": a, "license": l} for n, a, l in OPEN_SOURCE_PARTS],
         "ingredient_outline_fonts": [
-            {"font": f, "file": fn, "sha256": h, "used_for": sorted(u),
+            {"font": f, "file": fn, "sha256": h, "license": lic, "used_for": sorted(u),
              "note": "outline shapes keep their font's own authorship and license"}
-            for (f, fn, h), u in sorted(fonts.items())],
+            for (f, fn, h, lic), u in sorted(fonts.items())],
     }
 
 
@@ -135,8 +139,15 @@ def notice_text(project) -> str:
     lines += [f"  - {p['name']} — {p['authors']} ({p['license']})" for p in c["open_source_parts"]]
     lines += ["", "Ingredient outline fonts (shapes drawn from them keep their own authorship and license):"]
     if c["ingredient_outline_fonts"]:
-        lines += [f"  - {f['font']} ({f['file']}, sha256 {f['sha256'][:16]}…): {', '.join(f['used_for'])}"
+        lines += [f"  - {f['font']} ({f['file']}, sha256 {f['sha256'][:16]}…, {f['license']}): "
+                  f"{', '.join(f['used_for'])}"
                   for f in c["ingredient_outline_fonts"]]
     else:
         lines.append("  - none (hand-drawn artwork only)")
+    t = c["house_font_license"]
+    lines += ["", f"House font licence: {t['license']}"]
+    lines += [f"  {n}" for n in t["notes"]]
+    if t["copyrights"]:
+        lines += ["", "Copyright notices of the ingredient fonts:"] + [f"  - {' / '.join(x.splitlines())}" for x in t["copyrights"]]
+    lines += ["", "Full licence texts are in LICENSES/ beside this file."]
     return "\n".join(lines) + "\n"
